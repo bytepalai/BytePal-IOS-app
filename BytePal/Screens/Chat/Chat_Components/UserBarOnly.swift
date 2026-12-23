@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Copy of the top bar for the Xcode preview, with the old share and logout buttons.
 import SwiftUI
 
+// sideSquareLength is the size of the logo in points
 struct UserBarOnly: View {
     var width: CGFloat
     var sideSquareLength: CGFloat

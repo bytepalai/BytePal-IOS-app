@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Bar with the logo at the top of the chat. Used by ChatView.swift.
 import SwiftUI
 import CoreData
 
