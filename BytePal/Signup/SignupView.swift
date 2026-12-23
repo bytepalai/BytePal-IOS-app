@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Old signup page without the server call, not in the Xcode target. The one in use is in Screens/Signup.
 import SwiftUI
 
+// Signup page
 struct SignupView: View {
     @State var email: String = ""
     @State var firstName: String = ""
@@ -18,6 +20,7 @@ struct SignupView: View {
     @EnvironmentObject var userInfo: UserInformation
     @EnvironmentObject var messages: Messages
     
+    // Prints the four fields in the log, the password too
     func printResults() {
         print("\(self.email) \(self.firstName) \(self.lastName) \(self.password)")
     }
@@ -71,6 +74,7 @@ struct SignupView: View {
 //            semaphore.wait()
 //        }
     
+    // Form with the four fields. The Signup button only prints them
     var body: some View {
         NavigationView {
             VStack (alignment: .leading) {
@@ -115,6 +119,7 @@ struct SignupView: View {
     }
 }
 
+// Preview for Xcode only
 struct SignupView_Previews: PreviewProvider {
     static var previews: some View {
         SignupView()
