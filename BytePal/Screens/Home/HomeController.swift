@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Old code of the home cards, everything is commented. The version in use is in HomeView.swift.
 import Foundation
 import SwiftUI
 

@@ -6,11 +6,13 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Card of the home screen with the last message of the user or of BytePal. Used by HomeView.swift.
 import SwiftUI
 
 import SwiftUI
 
 
+// messageCreator says who wrote the message and contains its text
 struct HomeMessageCell: View {
     var messageCreator: messagecreater
     
@@ -20,6 +22,7 @@ struct HomeMessageCell: View {
             switch messageCreator {
             
             case .user:
+                    // User: text on the left, picture on the right, and the card comes from the right side
                     HStack {
                         Spacer(minLength: 40)
                         HStack {
@@ -33,6 +36,7 @@ struct HomeMessageCell: View {
                     .transition(.move(edge: .trailing))
                 
             case .bytePal:
+                // BytePal: picture on the left, and the card comes from the left side
                 HStack {
                     HStack {
                         HomeMessageCellImage(messageCreator: messageCreator)
@@ -49,10 +53,12 @@ struct HomeMessageCell: View {
         .animation(.interpolatingSpring(stiffness: 30, damping: 8) )
     }
     
+    // Who wrote the message, with the text attached
     enum messagecreater {
         case user(message: String)
         case bytePal(message: String)
         
+        // Title of the card
         var title: String {
             switch self {
             case .user:
@@ -62,6 +68,7 @@ struct HomeMessageCell: View {
             }
         }
         
+        // Text of the card
         var message: String {
             switch self {
             case .user(let message):
@@ -72,6 +79,7 @@ struct HomeMessageCell: View {
         }
     }
     
+    // Green for the user, light green for BytePal
     private func getBackgroundColor(accordingTo messageCreator: messagecreater) -> Color {
         switch messageCreator {
         
@@ -84,6 +92,7 @@ struct HomeMessageCell: View {
     }
 }
 
+// Preview for Xcode only
 struct HomeMessageCell_Previews: PreviewProvider {
     static var previews: some View {
         Group {
@@ -94,6 +103,7 @@ struct HomeMessageCell_Previews: PreviewProvider {
 }
 
 //MARK: Sub views
+// Title, text and arrow inside the card
 struct MessageBodyTexts: View {
     var messageCreator: HomeMessageCell.messagecreater
     
@@ -102,6 +112,7 @@ struct MessageBodyTexts: View {
             Text(messageCreator.title)
                 .foregroundColor(getMessageTitleColor(acordingTo: messageCreator))
                 .fontWeight(.bold)
+            // .title2 only exists from IOS 14, on IOS 13 the message and the arrow are not displayed
             if #available(iOS 14.0, *) {
                 Text(messageCreator.message)
                     .font(.title2)
@@ -127,6 +138,7 @@ struct MessageBodyTexts: View {
     }
     
     //MARK: Constants and methods
+    // Left alignment for both, written as a switch so it can be changed for one of them
     func getAlignment(from messageCreator: HomeMessageCell.messagecreater) -> HorizontalAlignment {
         
         switch messageCreator {
@@ -140,6 +152,7 @@ struct MessageBodyTexts: View {
         }
     }
     
+    // White on the green card, black on the light one
     private func getFontColor(acordingTo messageCreator: HomeMessageCell.messagecreater) -> Color {
         switch messageCreator {
         
@@ -152,6 +165,7 @@ struct MessageBodyTexts: View {
         }
     }
     
+    // Color of the title
     private func getMessageTitleColor(acordingTo messageCreator: HomeMessageCell.messagecreater) -> Color{
         switch messageCreator {
         
@@ -165,6 +179,7 @@ struct MessageBodyTexts: View {
     }
 }
 
+// Picture on the side of the text
 struct HomeMessageCellImage: View {
     var messageCreator: HomeMessageCell.messagecreater
     
@@ -178,6 +193,7 @@ struct HomeMessageCellImage: View {
         }
     }
     
+    // Person for the user, robot for BytePal
     private func getImage(releventTo messageCreator: HomeMessageCell.messagecreater) -> Image {
         
     switch messageCreator {

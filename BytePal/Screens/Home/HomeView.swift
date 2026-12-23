@@ -6,6 +6,8 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Home screen with the logo, the messages left and the last messages. Opened from the navigation bar.
+// The numbers and messages displayed are fixed texts for now.
 import SwiftUI
 
 //struct HomeViewNewsFeed: View {
@@ -41,12 +43,14 @@ import SwiftUI
 //    }
 //}
 
+// Home page
 struct HomeView: View {
     var number: NumberController = NumberController()
     @EnvironmentObject var messages: Messages
     @EnvironmentObject var userInformation: UserInformation
     
     //  Attributes Cards
+    // Texts of the old cards, filled by updateHomeViewCards but not displayed
     @State var homeViewCardAttributes: [String: [String: String]] = [
         "typing":
                 [
@@ -77,10 +81,12 @@ struct HomeView: View {
 //        self.messages.lastMessages[1] = self.messages.list[numberMessages-1]
 //    }
     
+    // Filling the texts of the old cards with the messages left and the last two messages. Not called now
     func updateHomeViewCards(attributes: [String: [String: String]]) -> [String: [String: String]] {
         var mutatedAttributes = attributes
         
         if self.messages.list.count != 0 {
+            // Index 0 is the newest message. Crashes when there is only one message in the list
             let lastUserMessageIndex: Int = 1
             let lastChatbotMessageIndex: Int = 0
             let messagesLeft: String = self.messages.getMessagesLeft(userID: self.userInformation.id)
@@ -99,6 +105,7 @@ struct HomeView: View {
         return mutatedAttributes
     }
 
+    // Logo, upgrade button, then the last messages. There is no navigation bar on this page
     var body: some View {
         ScrollView {
             VStack {
@@ -112,6 +119,7 @@ struct HomeView: View {
     }
 }
 
+// Logo with the BytePal name
 struct CompanyLogo: View {
     var body: some View {
         HStack {
@@ -122,6 +130,7 @@ struct CompanyLogo: View {
             
             Text("BytePal")
                 .fontWeight(.bold)
+                // The text is 75% of the height of the logo
                 .font(Font.system(size: height * 0.75))
                 .foregroundColor(.appFontColorBlack)
         }
@@ -131,6 +140,7 @@ struct CompanyLogo: View {
     let height: CGFloat = 75
 }
 
+// Block with the number of messages left. It opens a page with only the word "Destination"
 struct UpgradeButton: View {
     var body: some View {
         NavigationLink(
@@ -142,6 +152,7 @@ struct UpgradeButton: View {
                         VStack {
                             Text("Messages left")
                                 .bold()
+                            // Fixed text, the real number would come from getMessagesLeft
                             Text("5181 | 1000")
                                 .bold()
                             Text("Upgrade")
@@ -166,6 +177,7 @@ struct UpgradeButton: View {
     }
 }
 
+// The two message cards. The texts are examples and not the real chat
 struct MessageCellScrollView: View {
     @State var userCellAppear: Bool = false
     @State var bytePalCellAppear: Bool = false
@@ -182,6 +194,7 @@ struct MessageCellScrollView: View {
             }
             .padding()
             .onAppear(perform: {
+                // Showing the card of the user after 1 second and the one of BytePal after 2 seconds
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) { userCellAppear = true }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2) { bytePalCellAppear = true}
             })
@@ -268,6 +281,7 @@ struct MessageCellScrollView: View {
 //    }
 //}
 
+// Preview for Xcode only
 struct Home_Previews: PreviewProvider {
     static var previews: some View {
         HomeView()

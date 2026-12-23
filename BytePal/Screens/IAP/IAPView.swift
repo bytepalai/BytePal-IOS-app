@@ -7,13 +7,17 @@
 //
 
 
+// Page that lists the subscriptions. Opened by the old ButtonCard in Card.swift, so not reachable now.
+// The buttons have no action yet, the real purchase page is PurchaseView.swift.
 import Foundation
 import SwiftUI
 import Combine
 import StoreKit
 
+// Subscription page
 struct IAPView : View {
 
+    // App Store products, only used by the commented code
     @ObservedObject var productsStore : ProductsStore
     @ObservedObject var viewModel: IAPViewModel
     @State var show_modal = false
@@ -21,6 +25,7 @@ struct IAPView : View {
     var body: some View {
 
         ScrollView {
+            // LazyVGrid needs IOS 14, the else branch shows the same cards for IOS 13
             if #available(iOS 14.0, *) {
                 LazyVGrid(columns: [GridItem(.flexible() )]) {
                     ForEach(viewModel.subscriptions) { (subscription)  in
@@ -55,6 +60,7 @@ struct IAPView : View {
 }
 
 //MARK: SubViews
+// Card of one subscription, the texts are on top of the picture
 struct SubscriptionCell: View {
     var subscription: IAPViewModel.Subscription
     var body: some View {
@@ -70,6 +76,7 @@ struct SubscriptionCell: View {
     }
 }
 
+// Picture behind the texts
 struct BackgroundImageView: View {
     var subscription: IAPViewModel.Subscription
     
@@ -88,6 +95,7 @@ struct BackgroundImageView: View {
     }
 }
 
+// Number of messages, price and Select button
 struct SubscriptionCellTopView: View {
     var subscription: IAPViewModel.Subscription
     
@@ -107,6 +115,7 @@ struct SubscriptionCellTopView: View {
                 }
                 .foregroundColor(.appFontColorBlack)
                 
+                // Nothing happens when the user taps on Select
                 Button(action: {
                     
                 }, label: {
@@ -128,6 +137,7 @@ struct SubscriptionCellTopView: View {
 }
 
 
+// Terms at the bottom of the page. The text talks about wallpapers and not about BytePal
 struct TermsOfConditionView: View {
     var body: some View {
         
@@ -147,6 +157,7 @@ struct TermsOfConditionView: View {
     }
 }
 
+// The three links do nothing for now
 struct TopButtonViews: View {
     var body: some View {
         HStack {
