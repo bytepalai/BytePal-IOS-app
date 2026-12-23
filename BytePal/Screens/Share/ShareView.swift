@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Picture and share button that open the IOS share page. Used by ShareViewAccountSettings.swift.
 import SwiftUI
 
+// height is the size of the picture in points
 struct ShareView: View {
     var height: CGFloat
     @State private var isShareSheetShowing = false
@@ -33,12 +35,15 @@ struct ShareView: View {
             .frame(height: self.height)
     }
     
+    // Opening the share page with a link
     func shareButton(){
         isShareSheetShowing.toggle()
         
+        // Link of Apple used as an example, not the one of BytePal
         let url = URL(string:"https://apple.com")
         let av = UIActivityViewController(activityItems: [url!], applicationActivities: nil)
         
+        // On an iPad the share page needs an anchor, without it the app crashes here
         UIApplication.shared.windows.first?.rootViewController?.present(av, animated:true, completion:nil)
         
     }

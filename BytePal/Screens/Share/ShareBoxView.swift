@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Small share button of the old top bar, used by UserBarOnly.swift.
 import SwiftUI
 
+// width is the width of the screen in points
 struct ShareBoxView: View {
     var width: CGFloat
     @State private var isShareSheetShowing = false
@@ -26,6 +28,7 @@ struct ShareBoxView: View {
         )
     }
     
+    // Opens the IOS share page. On an iPad it needs an anchor, without it the app crashes
     func shareButton(){
         isShareSheetShowing.toggle()
         

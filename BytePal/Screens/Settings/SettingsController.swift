@@ -6,4 +6,5 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Empty file, the logout is in AccountSettingsView.swift.
 import Foundation
