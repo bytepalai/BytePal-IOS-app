@@ -7,10 +7,12 @@
 //
 
 
+// Button to buy one subscription, drawn as an IAPCard. Used by PurchaseView.swift.
 import Foundation
 import SwiftUI
 import StoreKit
 
+// block is called when the user taps, product is the App Store product to show
 struct PurchaseButton : View {
     
     // Arguments
@@ -24,6 +26,7 @@ struct PurchaseButton : View {
         
         Button(action: {
             
+            // Starting the purchase
             self.block()
             print("price is", self.product.localizedPrice())
             print(self.product.localizedPrice())
