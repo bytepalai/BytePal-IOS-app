@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// First test of the text field above the keyboard, everything is commented. See KeyboardAvoider.swift.
 import SwiftUI
 
 //final class KeyboardResponder: ObservableObject {
