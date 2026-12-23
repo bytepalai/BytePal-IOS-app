@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Test of the tab bar of SwiftUI, not used. The app has its own navigation bar.
 import SwiftUI
 
+// Three tabs with the same icons as the navigation bar
 struct TabViewTest: View {
     var body: some View {
         TabView {

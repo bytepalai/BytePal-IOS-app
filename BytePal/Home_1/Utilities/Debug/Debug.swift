@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Helper to print where an error happened. Used by MessagesController.swift.
 import Foundation
 
+// Only one static function, no object needed
 class DebugBP {
     
     // Return path to file, current lien fo print statement, and function currently in

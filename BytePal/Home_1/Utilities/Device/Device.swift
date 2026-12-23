@@ -6,10 +6,13 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Finds the model of the iPhone and groups the models with the same screen size.
+// The table stops at the iPhone 12 and the 2020 iPads, newer models must be added by hand.
 import Foundation
 import UIKit
 import SwiftUI
 
+// Shared with the views by SceneDelegate.swift
 class DeviceInfo: ObservableObject {
     @Published var deviceSizeGroup: String = "Error: Device group size unique identifier not set"
     
@@ -34,12 +37,14 @@ class DeviceInfo: ObservableObject {
             case .iPhone6S:
                 print("375 x 667: .iPhone6S")
                 self.deviceSizeGroup = "iPhone6SDeviceGroup"
+            // The error text above stays in deviceSizeGroup
             default:
                 print("default")
         }
     }
 }
 
+// Name of each Apple model, unrecognized for the ones missing in the table
 public enum Model : String {
 
 //Simulator
@@ -136,8 +141,10 @@ unrecognized       = "?unrecognized?"
 // MARK: UIDevice extensions
 // #-#-#-#-#-#-#-#-#-#-#-#-#
 
+// Adds .type to UIDevice
 public extension UIDevice {
 
+// Reads the code of the phone like "iPhone13,2" and returns the model. On the simulator it returns the simulated model
 var type: Model {
     var systemInfo = utsname()
     uname(&systemInfo)
