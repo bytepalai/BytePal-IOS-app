@@ -6,8 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Old card of the home screen with a picture, a text and a button, plus the line used on the login screen.
+// HomeView.swift uses ButtonCard for the messages left and the last messages.
 import SwiftUI
 
+// Card with a title, a text and a button, used by HomeView.swift
 struct ButtonCard: View {
     var image: String
     var text: String
@@ -51,6 +54,7 @@ struct ButtonCard: View {
     }
 }
 
+// Text with the font of the app
 struct TextBytePal: View {
     var body: some View {
         Text("Hello World")
@@ -58,6 +62,7 @@ struct TextBytePal: View {
     }
 }
 
+// Black horizontal line. It has the same name as the Divider of SwiftUI and replaces it in this app
 struct Divider: View {
     var body: some View {
         Rectangle()
