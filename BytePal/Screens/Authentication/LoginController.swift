@@ -10,176 +10,82 @@ import Foundation
 import SwiftUI
 import FBSDKLoginKit
 import GoogleSignIn
+import CoreData
+import Security
 
 class BytePalAuth {
-    func personalLogin (email: String, password: String) -> String {
-//      Init
-        let semaphore = DispatchSemaphore (value: 0) //Create counter for async management
-        var loginStatus: String = ""
-
-//      Define header of POST Request
-        var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/login")!,timeoutInterval: Double.infinity)
-        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpMethod = "POST"
-        
-//      Define body POST Request
-        let parameters = "{  \n   \"email\":\"\(email)\",\n   \"password\":\"\(password)\"\n}"
-        let postData = parameters.data(using: .utf8)
-        request.httpBody = postData
-        
-        // Define JSON response format
-        struct responseStruct: Decodable {
-            var user_id: String
+    // Gives the user_id, "Wrong email or password", or "" when the server did not answer
+    func personalLogin (email: String, password: String, completion: @escaping (String) -> Void) {
+        Networking().post("login", data: ["email": email, "password": password]) { text in
+            completion(text == "Wrong Password" ? wrongPasswordMessage : Networking.userID(in: text))
         }
-        
-//      Create Post Request
-        let task = URLSession.shared.dataTask(with: request) { data, response, error in
-//          Handle Response
-            guard let data = data else {
-                print(String(describing: error))
-                loginStatus = ""
-                return
-            }
-            do {
-                if String(data: data, encoding: .utf8)! == "Wrong Password" {
-                    loginStatus = "Wrong email or password"
-                } else {
-                    // Set user_id
-                    let reponseObject = try JSONDecoder().decode(responseStruct.self, from: data)
-                    let user_id: String = reponseObject.user_id
-                    loginStatus = user_id
-                }
-            } catch {
-                print(error)
-            }
-            semaphore.signal()
-        }
-        task.resume()
-        semaphore.wait()
-        
-//      Return loginStatus
-        return loginStatus
     }
     
-    func facebookLogin (id: String, email: String, first_name: String, last_name: String) -> [String: String] {
-        
-            // Init
-            let semaphore = DispatchSemaphore (value: 0) //Create counter for async management
-            var loginStatus: String = ""
-            var userInformation: [String: String] = [String: String]()
-        
-            // Set email and name
-            userInformation["email"] = email
-            userInformation["firstName"] = first_name
-            userInformation["lastName"] = last_name
-
-            // Define header of POST Request
-            var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/facebook")!,timeoutInterval: Double.infinity)
-            request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-            request.httpMethod = "POST"
-
-            // Define body POST Request
-            let parameters = """
-            {
-                \"id\": \"\(id)\",
-                \"email\": \"\(email)\",
-                \"first_name\": \"\(first_name)\",
-                \"last_name\": \"\(last_name)\"
-            }
-            """
-
-            let postData = parameters.data(using: .utf8)
-            request.httpBody = postData
-
-            // Define JSON response format
-            struct responseStruct: Decodable {
-                var user_id: String
-            }
-
-            // Create Post Request
-            let task = URLSession.shared.dataTask(with: request) { data, response, error in
-                // Handle Response
-                guard let data = data else {
-                    print(String(describing: error))
-                    loginStatus = ""
-                    return
-                }
-                do {
-                    let reponseObject = try JSONDecoder().decode(responseStruct.self, from: data)
-                    let user_id: String = reponseObject.user_id
-                    loginStatus = user_id
-                } catch {
-                    print(error)
-                }
-                semaphore.signal()
-            }
-            task.resume()
-            semaphore.wait()
-        
-            // Set BytePal User ID
-            userInformation["id"] = loginStatus
-        
-            // Return loginStatus
-            return userInformation
+    func facebookLogin (id: String, email: String, first_name: String, last_name: String, completion: @escaping (String) -> Void) {
+        Networking().post("facebook", data: ["id": id, "email": email, "first_name": first_name, "last_name": last_name]) { text in
+            completion(Networking.userID(in: text))
+        }
     }
     
-    func googleLogin (id: String, email: String, first_name: String, last_name: String) -> String {
-    //      Init
-            let semaphore = DispatchSemaphore (value: 0) //Create counter for async management
-            var loginStatus: String = ""
-
-    //      Define header of POST Request
-            var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/google")!,timeoutInterval: Double.infinity)
-            request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-            request.httpMethod = "POST"
-
-    //      Define body POST Request
-        
-            let parameters = """
-            {
-                \"idToken\": \"\(id)\",
-                \"email\": \"\(email)\",
-                \"givenName\": \"\(first_name)\",
-                \"familyName\": \"\(last_name)\"
-            }
-            """
-            print("------ id: \(id)")
-            print("------ id: \(email)")
-            print("------ id: \(first_name)")
-            print("------ id: \(last_name)")
-        
-            let postData = parameters.data(using: .utf8)
-            request.httpBody = postData
-
-            // Define JSON response format
-            struct responseStruct: Decodable {
-                var user_id: String
-            }
-
-    //      Create Post Request
-            let task = URLSession.shared.dataTask(with: request) { data, response, error in
-    //          Handle Response
-                guard let data = data else {
-                    print(String(describing: error))
-                    loginStatus = ""
-                    return
-                }
-                do {
-                    let reponseObject = try JSONDecoder().decode(responseStruct.self, from: data)
-                    let user_id: String = reponseObject.user_id
-                    loginStatus = user_id
-                    print("-------- ID NEW: \(loginStatus)")
-                } catch {
-                    print(error)
-                }
-                semaphore.signal()
-            }
-            task.resume()
-            semaphore.wait()
-
-    //      Return loginStatus
-            return loginStatus
+    // id is the idToken of Google
+    func googleLogin (id: String, email: String, first_name: String, last_name: String, completion: @escaping (String) -> Void) {
+        Networking().post("google", data: ["idToken": id, "email": email, "givenName": first_name, "familyName": last_name]) { text in
+            completion(Networking.userID(in: text))
         }
+    }
+    
+    // Creates the chatbot of a user. Gives false when the server did not answer, true when it is new or already there
+    func createAgent (id: String, completion: @escaping (Bool) -> Void) {
+        Networking().post("create_agent", data: ["user_id": id]) { text in
+            completion(text != nil)
+        }
+    }
+}
+
+let wrongPasswordMessage: String = "Wrong email or password"
+
+// Keeping one User row in Core Data and the same values in RAM. Used after each type of login.
+// Before, each login added a row and the chat used the id of the last one, which can be another user
+func saveUserInformation(id: String, email: String, firstName: String, lastName: String,
+                         moc: NSManagedObjectContext, userInformation: UserInformation, messages: Messages) {
+    let oldUsers: [User] = (try? moc.fetch(NSFetchRequest<User>(entityName: "User"))) ?? []
+    // Another user logs in on this phone, he must not see the chat of the previous one
+    if !oldUsers.isEmpty && UserIDStore.read() != id {
+        clearMessages(moc: moc, messages: messages)
+    }
+    for oldUser in oldUsers {
+        moc.delete(oldUser)
+    }
+    
+    // Write user information to cache
+    let userInformationCoreDataWrite: User = User(context: moc)
+    userInformationCoreDataWrite.email = email
+    userInformationCoreDataWrite.firstName = firstName
+    userInformationCoreDataWrite.lastName = lastName
+    try? moc.save()
+    UserIDStore.save(id)
+    
+    // Write user information to RAM
+    userInformation.id = id
+    userInformation.email = email
+    userInformation.firstName = firstName
+    userInformation.lastName = lastName
+    userInformation.fullName = firstName + " " + lastName
+    
+    // The purchases are saved on this user
+    IAPManager.shared.userID = id
+}
+
+// Deleting the chat saved on this phone and the copy in RAM
+func clearMessages(moc: NSManagedObjectContext, messages: Messages) {
+    let oldMessages: [Message] = (try? moc.fetch(NSFetchRequest<Message>(entityName: "Message"))) ?? []
+    for oldMessage in oldMessages {
+        moc.delete(oldMessage)
+    }
+    try? moc.save()
+    messages.list = [[String: Any]]()
+    messages.lastMessages = [String]()
+    messages.messagesLeft = -1
 }
 
 class SocialMediaAuth {
@@ -189,42 +95,14 @@ class SocialMediaAuth {
     }
     
     func GoogleLogout() {
-        GIDSignIn.sharedInstance()?.signOut()
+        GIDSignIn.sharedInstance.signOut()
     }
     
-    func personalLogout() {
-        print("------ Personal Logout")
-    }
-    
+    // Closes both sessions, a session that does not exist is ignored by the two libraries
     func logout() {
-        let account: String = self.getAccountLoggedIn()
-        switch account {
-            case "Facebook":
-                print("----- Logged out of Facebook")
-                self.fbLogout()
-            case "Google":
-                print("----- Logged out of Google")
-                self.GoogleLogout()
-            case "Personal":
-                print("----- Logged out of Personal")
-                self.personalLogout()
-            default:
-                print("----- Error: Account did not logout succesfully")
-        }
-    }
-    
-    func getAccountLoggedIn() -> String {
-        if(GIDSignIn.sharedInstance()?.currentUser != nil){
-            return "Google"
-        } else if (AccessToken.current ?? nil) != nil {
-            if !AccessToken.current!.isExpired {
-                return "Facebook"
-            }
-        } else {
-            // Implement personal login
-            return "logged out"
-        }
-        return "logged out"
+        self.fbLogout()
+        self.GoogleLogout()
+        UserIDStore.delete()
     }
 }
 
@@ -232,102 +110,114 @@ class FBLogin: ObservableObject {
     @Published var isShowingChatView: Bool = false
 }
 
-class GoogleDelegate: NSObject, GIDSignInDelegate, ObservableObject {
+class GoogleDelegate: ObservableObject {
     let bytepalAuth: BytePalAuth = BytePalAuth()
     @Published var userID: String = ""
     @Published var email: String = ""
     @Published var firstName: String = ""
     @Published var lastName: String = ""
     @Published var signedIn: Bool = false
-
-    // Signin Handeler
-    func sign(_ signIn: GIDSignIn!, didSignInFor user: GIDGoogleUser!, withError error: Error!)  {
-        if let error = error {
-            if (error as NSError).code == GIDSignInErrorCode.hasNoAuthInKeychain.rawValue {
-                print("The user has not signed in before or they have since signed out.")
-            } else {
-                print("\(error.localizedDescription)")
-            }
+    
+    // Opens the page of Google. Gives a text to display when it failed, nil when it worked or when the user closed the page
+    func signIn(completion: @escaping (String?) -> Void) {
+        let windows: [UIWindow] = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap { $0.windows }
+        guard let page = windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+            completion(noAnswerMessage)
             return
         }
-        let idToken: String = user.authentication.idToken
-        let email: String = GIDSignIn.sharedInstance().currentUser!.profile.email
-        let givenName: String = GIDSignIn.sharedInstance().currentUser!.profile.givenName
-        let familyName: String = GIDSignIn.sharedInstance().currentUser!.profile.familyName
-        
-        let userID: String = bytepalAuth.googleLogin(id: idToken, email: email, first_name: givenName, last_name: familyName)
-        
-        if userID != "" {
-            // Save user metadata
-            self.userID = userID
-            self.email = email
-            self.firstName = givenName
-            self.lastName = familyName
-            self.signedIn = true
-            
-            // Create agent
-            self.createAgent(id: userID)
-        }
-    }
-    
-    //Create Agent Handeler
-    func createAgent(id: String) {
-        var err: Int = 0
-        let semaphore = DispatchSemaphore (value: 0)
-        let createAgentParameter = """
-        {
-            \"user_id\" : "\(id)"
-        }
-        """
-
-        let postData = createAgentParameter.data(using: .utf8)
-        var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/create_agent")!,timeoutInterval: Double.infinity)
-        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpMethod = "POST"
-        request.httpBody = postData
-        
-        struct createAgentStruct: Decodable {
-            var user_id: String
-        }
-        
-        //      promise handler (completion handler in Apple Dev Doc)
-        let task = URLSession.shared.dataTask(with: request) { data, response, error in
-            guard let data = data else {
-                print(String(describing: error))
+        GIDSignIn.sharedInstance.signIn(withPresenting: page) { result, error in
+            if let error = error {
+                let isClosedByUser: Bool = (error as? GIDSignInError)?.code == .canceled
+                completion(isClosedByUser ? nil : noAnswerMessage)
                 return
             }
-            do {
-                // Parse response
-                let dataResponse: String = String(data: data, encoding: .utf8)!
-
-                if dataResponse != "New Agent created" {
-                    err = 1
-                }
+            guard let user = result?.user, let idToken: String = user.idToken?.tokenString else {
+                completion(noAnswerMessage)
+                return
             }
-            semaphore.signal()
-        }
-        
-        task.resume()
-        semaphore.wait()
-
-        if err == 0 {
-            print("------- Agent created")
-            self.signedIn = true
-        } else {
-            print("------- Agent ALREADY created")
+            // A Google account can have no family name
+            self.finish(idToken: idToken, email: user.profile?.email ?? "", givenName: user.profile?.givenName ?? "",
+                        familyName: user.profile?.familyName ?? "", completion: completion)
         }
     }
     
-    // Signout Handeler
-    func sign(_ signIn: GIDSignIn!, didDisconnectWith user: GIDGoogleUser!, withError error: Error!) {
-        if let error = error {
-            if (error as NSError).code == GIDSignInErrorCode.hasNoAuthInKeychain.rawValue {
-                print("The user has not signed in before or they have since signed out.")
-            } else {
-                print("\(error.localizedDescription)")
+    // Gets the BytePal user of this Google account, then his chatbot
+    func finish(idToken: String, email: String, givenName: String, familyName: String, completion: @escaping (String?) -> Void) {
+        bytepalAuth.googleLogin(id: idToken, email: email, first_name: givenName, last_name: familyName) { userID in
+            if userID == "" {
+                completion(noAnswerMessage)
+                return
             }
-            return
+            self.bytepalAuth.createAgent(id: userID) { _ in
+                self.userID = userID
+                self.email = email
+                self.firstName = givenName
+                self.lastName = familyName
+                self.signedIn = true
+                completion(nil)
+            }
         }
-        self.signedIn = false
     }
+}
+
+// Keeps the user_id in the Keychain of the phone
+enum UserIDStore {
+    
+    // Copy in memory, so we don't read the Keychain for each call
+    private static var current: String?
+    private static let query: [String: Any] = [
+        kSecClass as String: kSecClassGenericPassword,
+        kSecAttrService as String: "BytePal",
+        kSecAttrAccount as String: "user_id"
+    ]
+    
+    // Saving the user_id after a login
+    static func save(_ userID: String) {
+        current = userID
+        // ThisDeviceOnly keeps it out of the backups
+        let value: [String: Any] = [
+            kSecValueData as String: Data(userID.utf8),
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        ]
+        var status = SecItemUpdate(query as CFDictionary, value as CFDictionary)
+        if status == errSecItemNotFound {
+            status = SecItemAdd(query.merging(value) { $1 } as CFDictionary, nil)
+        }
+        if status != errSecSuccess {
+            print("Error: user_id not saved in the Keychain, status \(status)")
+        }
+    }
+    
+    // Returns the user_id, or nil when nobody is logged in
+    static func read() -> String? {
+        if let current = current { return current }
+        var search = query
+        search[kSecReturnData as String] = true
+        var result: AnyObject?
+        guard SecItemCopyMatching(search as CFDictionary, &result) == errSecSuccess, let data = result as? Data else { return nil }
+        current = String(data: data, encoding: .utf8)
+        return current
+    }
+    
+    // Called at logout
+    static func delete() {
+        current = nil
+        SecItemDelete(query as CFDictionary)
+    }
+}
+
+// Returns the user_id of the logged in user, or nil. An older version kept it in Core Data, it is moved the first time
+func readUserID(moc: NSManagedObjectContext) -> String? {
+    let users: [User] = (try? moc.fetch(NSFetchRequest<User>(entityName: "User"))) ?? []
+    // The Keychain is kept when the app is deleted, the rest is not. A new installation starts on the login page
+    if users.isEmpty {
+        UserIDStore.delete()
+        return nil
+    }
+    if let id = UserIDStore.read() { return id }
+    guard let old = users.last?.id, old != "" else { return nil }
+    UserIDStore.save(old)
+    users.forEach { $0.id = nil }
+    try? moc.save()
+    return old
 }

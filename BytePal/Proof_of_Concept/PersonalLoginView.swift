@@ -31,14 +31,8 @@ struct login: View {
             var err: Int = 0
             let semaphore = DispatchSemaphore (value: 0)
             
-            let createAgentParameter = """
-            {
-                \"user_id\" : "\(id)",
-            }
-            """
-            
-            let postData = createAgentParameter.data(using: .utf8)
-            var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/create_agent")!,timeoutInterval: Double.infinity)
+            let postData = Networking().createJSON(data: ["user_id": id]).data(using: .utf8)
+            var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/create_agent")!,timeoutInterval: requestTimeout)
             request.addValue("application/json", forHTTPHeaderField: "Content-Type")
             request.httpMethod = "POST"
             request.httpBody = postData
@@ -51,6 +45,8 @@ struct login: View {
             let task = URLSession.shared.dataTask(with: request) { data, response, error in
                 guard let data = data else {
                     print(String(describing: error))
+                    // Without this signal the wait below never ends and the app freezes
+                    semaphore.signal()
                     return
                 }
                 do {
@@ -71,15 +67,9 @@ struct login: View {
         var userID: String?
         let semaphore = DispatchSemaphore (value: 0)
         
-        let loginParameters = """
-        {
-            \"email\" : \"\(email)\",
-            \"password\" : "\(password)\",
-        }
-        """
-        
-        let postData = loginParameters.data(using: .utf8)
-        var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/login")!,timeoutInterval: Double.infinity)
+        // createJSON escapes the quotes and backslashes the user can type
+        let postData = Networking().createJSON(data: ["email": email, "password": password]).data(using: .utf8)
+        var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/login")!,timeoutInterval: requestTimeout)
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpMethod = "POST"
         request.httpBody = postData
@@ -91,6 +81,8 @@ struct login: View {
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
             guard let data = data else {
                 print(String(describing: error))
+                // Without this signal the wait below never ends and the app freezes
+                semaphore.signal()
                 return
             }
             do {
@@ -104,7 +96,7 @@ struct login: View {
         }
         task.resume()
         semaphore.wait()
-        return userID!
+        return userID ?? ""
     }
 
     var body: some View {

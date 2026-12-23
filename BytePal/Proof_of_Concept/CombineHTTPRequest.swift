@@ -19,7 +19,7 @@ struct CombineHTTPRequest: View {
     
     func POSTRequest(text: String) {
         print(text)
-//        let endpointInteract = URL(string: "https://webhook.site/c38c1a77-c1a0-4614-ba90-0dbdfc675279")
+//        let endpointInteract = URL(string: "https://localhost")
 //        let task = URLSession.shared.dataTask(for: endpointInteract) {
 //            .decode(type: responseStruct, decoder: JSONDecoder())
 //        }

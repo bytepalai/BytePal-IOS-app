@@ -11,15 +11,13 @@ import Foundation
 func loginApp() {
     let semaphore = DispatchSemaphore (value: 0)
 
-    let parameters = """
-    {
-        \"email\" : \"scott@gmail.com\",
-        \"password\" : "password123",
-    }
-    """
+    // Test account given by the environment of the Xcode scheme, never written in the code
+    let email: String = ProcessInfo.processInfo.environment["BYTEPAL_TEST_EMAIL"] ?? ""
+    let password: String = ProcessInfo.processInfo.environment["BYTEPAL_TEST_PASSWORD"] ?? ""
+    let parameters = Networking().createJSON(data: ["email": email, "password": password])
     
     let dataPOST = parameters.data(using: .utf8)
-    var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/login")!,timeoutInterval: Double.infinity)
+    var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/login")!,timeoutInterval: requestTimeout)
     request.addValue("application/json", forHTTPHeaderField: "Content-Type")
     request.httpMethod = "POST"
     request.httpBody = dataPOST
@@ -27,6 +25,8 @@ func loginApp() {
     let task = URLSession.shared.dataTask(with: request) { data, response, error in
       guard let data = data else {
         print(String(describing: error))
+        // Without this signal the wait below never ends and the app freezes
+        semaphore.signal()
         return
       }
       print(String(data: data, encoding: .utf8)!)
@@ -40,14 +40,11 @@ func loginApp() {
 func createAgent() {
     let semaphore = DispatchSemaphore (value: 0)
 
-    let parameters = """
-    {
-        \"user_id\" : \"$2b$12$nIYu6jFKoYBF7KXbku9k5.f/LvbhMW7TpXANOEsKGPUXWhHEQOUWu\"
-    }
-    """
+    let userID: String = ProcessInfo.processInfo.environment["BYTEPAL_TEST_USER_ID"] ?? ""
+    let parameters = Networking().createJSON(data: ["user_id": userID])
     
     let dataPOST = parameters.data(using: .utf8)
-    var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/create_agent")!,timeoutInterval: Double.infinity)
+    var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/create_agent")!,timeoutInterval: requestTimeout)
     request.addValue("application/json", forHTTPHeaderField: "Content-Type")
     request.httpMethod = "POST"
     request.httpBody = dataPOST
@@ -55,6 +52,8 @@ func createAgent() {
     let task = URLSession.shared.dataTask(with: request) { data, response, error in
       guard let data = data else {
         print(String(describing: error))
+        // Without this signal the wait below never ends and the app freezes
+        semaphore.signal()
         return
       }
       print(String(data: data, encoding: .utf8)!)

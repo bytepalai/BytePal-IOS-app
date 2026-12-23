@@ -107,9 +107,8 @@ class ViewController: UIViewController {
         let parameters = "message=\(message)"
         let postData =  parameters.data(using: .utf8)
 
-        var request = URLRequest(url: URL(string: "https://webhook.site/50f0bd2b-a90b-4a2a-aef0-c1470e958a60")!,timeoutInterval: Double.infinity)
+        var request = URLRequest(url: URL(string: ProcessInfo.processInfo.environment["BYTEPAL_TEST_URL"] ?? "https://localhost")!,timeoutInterval: requestTimeout)
         request.addValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-        request.addValue("laravel_session=f0ExDqncinbVTJN7TxwaorAJBnK1ZstwmYglm7Ui", forHTTPHeaderField: "Cookie")
 
         request.httpMethod = "POST"
         request.httpBody = postData
@@ -117,6 +116,8 @@ class ViewController: UIViewController {
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
           guard let data = data else {
             print(String(describing: error))
+            // Without this signal the wait below never ends and the app freezes
+            semaphore.signal()
             return
           }
           print(String(data: data, encoding: .utf8)!)
