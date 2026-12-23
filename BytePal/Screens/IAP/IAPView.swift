@@ -7,11 +7,14 @@
 //
 
 
+// Page that lists the subscriptions with fixed prices.
+// The select button opens PurchaseView.swift. HomeView.swift opens PurchaseView directly and does not come here.
 import Foundation
 import SwiftUI
 import Combine
 import StoreKit
 
+// Page with the three subscriptions and their price
 struct IAPView: View {
     @Binding var isHiddenHomeView: Bool
     @Binding var isHiddenIAPView: Bool
@@ -73,6 +76,7 @@ struct IAPView: View {
 }
 
 //MARK: SubViews
+// Card of one subscription, the texts are on top of the picture
 struct SubscriptionCell: View {
     var subscription: IAPViewModel.Subscription
     @Binding var isHiddenHomeView: Bool
@@ -95,6 +99,7 @@ struct SubscriptionCell: View {
     }
 }
 
+// Picture behind the texts
 struct BackgroundImageView: View {
     var subscription: IAPViewModel.Subscription
     
@@ -113,6 +118,7 @@ struct BackgroundImageView: View {
     }
 }
 
+// Number of messages, price and Select button
 struct SubscriptionCellTopView: View {
     var subscription: IAPViewModel.Subscription
     @Binding var isHiddenHomeView: Bool
@@ -165,6 +171,7 @@ struct SubscriptionCellTopView: View {
 }
 
 
+// Terms at the bottom of the page. The text talks about wallpapers and not about BytePal
 struct TermsOfConditionView: View {
     var body: some View {
         
@@ -184,6 +191,7 @@ struct TermsOfConditionView: View {
     }
 }
 
+// The three links do nothing for now
 struct TopButtonViews: View {
     var body: some View {
         HStack {
