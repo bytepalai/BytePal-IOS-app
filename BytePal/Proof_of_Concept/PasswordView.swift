@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Empty page with the word Password, not used.
 import SwiftUI
 
+// Placeholder view
 struct PasswordView: View {
     var body: some View {
         Text("Password")
@@ -15,6 +17,7 @@ struct PasswordView: View {
     }
 }
 
+// Preview for Xcode only
 struct PasswordView_Previews: PreviewProvider {
     static var previews: some View {
         PasswordView()
