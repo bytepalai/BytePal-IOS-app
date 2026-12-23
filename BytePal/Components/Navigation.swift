@@ -6,8 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Navigation bar at the bottom of the chat, with the home, chat and settings buttons.
+// Used by MessageHistory.swift.
 import SwiftUI
 
+// Old links to the account and contact pages, no screen uses it for now
 struct SettingsNavigation: View {
     var body: some View {
         HStack {
@@ -29,7 +32,9 @@ struct SettingsNavigation: View {
     }
 }
 
+// Bar with the three icons
 struct NavigationBar: View {
+    // Needed to pass the shared objects to the next page
     @Environment(\.managedObjectContext) var moc
     @EnvironmentObject var messages: Messages
     @EnvironmentObject var userInformation: UserInformation
@@ -38,6 +43,7 @@ struct NavigationBar: View {
     var body: some View {
         GeometryReader { geometry in
             HStack {
+                // Each tap pushes a new page on top of the current one, so the stack of pages keeps growing
                 NavigationLink(destination: HomeView().environment(\.managedObjectContext, moc) .environmentObject(userInformation).environmentObject(messages).environmentObject(googleDelegate)){
                     Image(systemName: "house.fill")
                         .font(.system(size: 34))
@@ -53,6 +59,7 @@ struct NavigationBar: View {
                         .shadow(color: convertHextoRGB(hexColor: "000000").opacity(0.48), radius: 3, x: 3, y: 7)
                         .padding(EdgeInsets(top: 6, leading: 0, bottom: 32, trailing: 0))
                 }
+                // Settings button
                 NavigationLink(destination: AccountSettingsView().environment(\.managedObjectContext, moc).environmentObject(userInformation).environmentObject(messages).environmentObject(googleDelegate)){
                     Image(systemName: "person.fill")
                         .font(.system(size: 34))

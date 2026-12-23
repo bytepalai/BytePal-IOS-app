@@ -6,8 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Old card of the home screen with a picture, a text and a button, plus the line used on the login screen.
+// HomeView.swift uses ButtonCard for the messages left and the last messages.
 import SwiftUI
 
+// type decides where the button goes, the other values are the texts and the picture
 struct ButtonCard: View {
     var type: String
     var title: String
@@ -21,6 +24,7 @@ struct ButtonCard: View {
     @State var isShowingIAPView: Bool = false
     @State var isShowingChatView: Bool = false
     
+    // Opening the subscriptions for the "typing" card and the chat for the two others
     func updateView(type: String) {
         switch type {
             case "typing":
@@ -33,6 +37,7 @@ struct ButtonCard: View {
     }
     
     var body: some View {
+        // White card of 300 x 160 points
         ZStack {
             Rectangle()
                 .fill(Color(UIColor.white))
@@ -72,6 +77,7 @@ struct ButtonCard: View {
     }
 }
 
+// Black horizontal line. It has the same name as the Divider of SwiftUI and replaces it in this app
 struct Divider: View {
     var body: some View {
         Rectangle()
@@ -81,6 +87,7 @@ struct Divider: View {
     }
 }
 
+// Preview for Xcode only
 struct Card_Previews: PreviewProvider {
     static var previews: some View {
         /*@START_MENU_TOKEN@*/Text("Hello, World!")/*@END_MENU_TOKEN@*/
