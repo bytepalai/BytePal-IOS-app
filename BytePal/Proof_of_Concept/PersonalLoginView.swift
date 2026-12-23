@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// First version of the login page with email and password, replaced by LoginView.swift. Not used.
 import SwiftUI
 
+// Logo and name of the app
 struct title: View {
     var body: some View {
         VStack {
@@ -22,15 +24,18 @@ struct title: View {
     }
 }
 
+// Login form
 struct login: View {
     @State var email: String = ""
     @State var password: String = ""
     @State var erorrLogin: String = ""
     
+    // Creating the agent of this user_id. Returns 0 when it was created, 1 for another answer
     func createAgent(id: String) -> Int{
             var err: Int = 0
             let semaphore = DispatchSemaphore (value: 0)
             
+            // The comma after the last value makes this JSON invalid
             let createAgentParameter = """
             {
                 \"user_id\" : "\(id)",
@@ -49,6 +54,7 @@ struct login: View {
 
     //      promise handler (completion handler in Apple Dev Doc)
             let task = URLSession.shared.dataTask(with: request) { data, response, error in
+                // No network: signal() is missing so the wait never ends
                 guard let data = data else {
                     print(String(describing: error))
                     return
@@ -67,10 +73,12 @@ struct login: View {
             return err
     }
         
+    // Login on /login, returns the user_id
     func login(email: String, password: String) -> String {
         var userID: String?
         let semaphore = DispatchSemaphore (value: 0)
         
+        // The comma after the last value makes this JSON invalid here too
         let loginParameters = """
         {
             \"email\" : \"\(email)\",
@@ -104,20 +112,25 @@ struct login: View {
         }
         task.resume()
         semaphore.wait()
+        // Crashes when the password is wrong, because the answer is a text and not JSON
         return userID!
     }
 
+    // Email and password fields with the Login button
     var body: some View {
         GeometryReader {geometry in
             VStack (alignment: .center) {
                 TextField("email", text: self.$email)
+                    // 375 is the width in points of the phone used for the design
                     .frame(width: 375/2, height: 16)
                     .padding(8)
+                // The password is visible while typing
                 TextField("password", text: self.$password)
                     .frame(width: 375/2, height: 16)
                     .padding(8)
                 Button(action: {
                     let id: String = self.login(email: self.email, password: self.password)
+                    // This error is also shown when the agent already exists
                     if self.createAgent(id: id) == 1 {
                         self.erorrLogin = "Username or password incorrect"
                     }
@@ -137,6 +150,7 @@ struct login: View {
     }
 }
 
+// Page with the logo and the form
 struct PersonalLoginView: View {
     var body: some View {
         VStack {
@@ -146,6 +160,7 @@ struct PersonalLoginView: View {
     }
 }
 
+// Preview for Xcode only
 struct PersonalLoginView_Previews: PreviewProvider {
     static var previews: some View {
         PersonalLoginView()
