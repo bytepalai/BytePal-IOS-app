@@ -6,11 +6,14 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Test of a local notification, not used. The push notifications are in AppDelegate.swift.
 import SwiftUI
 import UserNotifications
 
 
+// Page with one button that creates the notification
 struct NotificationView: View {
+    // Asking the user for the permission to show notifications
     func requestNotificationPermissions() {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { success, error in
             if success {
@@ -21,6 +24,7 @@ struct NotificationView: View {
         }
     }
     
+    // Preparing a notification with a fixed text
     func makeNotification() {
         let content = UNMutableNotificationContent()
         content.title = "BytePal"
@@ -50,6 +54,7 @@ struct NotificationView: View {
     }
 }
 
+// Preview for Xcode only
 struct NotificationView_Previews: PreviewProvider {
     static var previews: some View {
         NotificationView()
