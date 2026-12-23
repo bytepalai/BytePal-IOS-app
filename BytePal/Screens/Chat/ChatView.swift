@@ -5,6 +5,8 @@
 //  Created by may on 6/28/20.
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 
+// Chat screen: logo bar at the top, then the messages, the text field and the navigation bar.
+// Opened by LoginView.swift, SignupView.swift and the navigation bar.
 import Foundation
 import SwiftUI
 import Speech
@@ -77,6 +79,7 @@ class UserInformation: ObservableObject {
     @Published var messagesLeft: Int = 0
 }
 
+// List of messages, text field and send button
 struct MessageHistory: View{
     var container: NSPersistentContainer!
     @FetchRequest(entity: Message.entity(), sortDescriptors: []) var MessagesCoreData: FetchedResults<Message>
@@ -92,11 +95,13 @@ struct MessageHistory: View{
         """
     @State var keyboardIsUp: Bool = false
     
+    // Removing the lines between the messages
     init() {
         UITableView.appearance().tableFooterView = UIView()
         UITableView.appearance().separatorStyle = .none
     }
     
+    // Saving the text of the user in Core Data and adding it to the list on the screen
     func sendUserMessage() {
 //      Save user message to cache
         let messageListCoreData = Message(context: self.moc)
@@ -114,6 +119,7 @@ struct MessageHistory: View{
         }
     }
     
+    // Sending the text to the server, saving the answer, then reading it with the voice of IOS
     func sendChatbotMessage(){
         let messageListCoreData = Message(context: self.moc)
         let message: String = sendMessage(message: self.messageString) // Interact with API
@@ -133,6 +139,7 @@ struct MessageHistory: View{
         Chat().speak(message: message)
     }
     
+    // POST /interact on the test server, returns the answer of BytePal. Crashes when the answer cannot be read
     func sendMessage(message: String) -> String{
         var responseFromChatBot: String?
         let semaphore = DispatchSemaphore (value: 0)
@@ -248,6 +255,7 @@ struct MessageHistory: View{
     }
 }
 
+// Puts UserBar above MessageHistory, all the chat logic is in MessageHistory.swift
 struct ChatView: View {
     var body: some View {
         GeometryReader{ geometry  in
@@ -257,15 +265,18 @@ struct ChatView: View {
                     MessageHistory()
                         .edgesIgnoringSafeArea(.bottom)
                 }
+                // 700 points high whatever the phone, so the bottom is cut on small screens
                 .frame(width: geometry.size.width, height: 700)
             }
                 
         }
+            // No back button, the user leaves with the logout in the settings
             .navigationBarBackButtonHidden(true)
     }
 }
 
 #if DEBUG
+// Preview for Xcode only
 struct ChatView_Previews: PreviewProvider {
     static var previews: some View {
         ChatView()
