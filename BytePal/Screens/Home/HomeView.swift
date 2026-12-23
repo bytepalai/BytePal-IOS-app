@@ -6,8 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Home screen with the logo, the messages left and the last messages. Opened from the navigation bar.
+// The number comes from /messages_left and the messages from the shared list.
 import SwiftUI
 
+// The page and the bar at the bottom, the parts are in the views below
 struct HomeView: View {
     
     // Arguments
@@ -63,10 +66,12 @@ struct HomeView: View {
         
     }
     
+    // Filling the texts of the old cards with the messages left and the last two messages. Not called now
     func updateHomeViewCards(attributes: [String: [String: String]]) -> [String: [String: String]] {
         var mutatedAttributes = attributes
         
         if self.messages.list.count != 0 {
+            // Index 0 is the newest message. Crashes when there is only one message in the list
             let lastUserMessageIndex: Int = 1
             let lastChatbotMessageIndex: Int = 0
             let messagesLeft: String = self.messages.getMessagesLeft(userID: self.userInformation.id)
@@ -87,6 +92,7 @@ struct HomeView: View {
     
 }
 
+// Logo and name of the app
 struct CompanyLogo: View {
     @EnvironmentObject var deviceInfo: DeviceInfo
     let height: CGFloat = 75
@@ -100,6 +106,7 @@ struct CompanyLogo: View {
             
             Text("BytePal")
                 .fontWeight(.bold)
+                // The text is 75% of the height of the logo
                 .font(Font.system(size: height * 0.75))
                 .foregroundColor(.appFontColorBlack)
         }
@@ -110,6 +117,7 @@ struct CompanyLogo: View {
     
 }
 
+// Messages left and the button to buy a subscription
 struct UpgradeButton: View {
     var userID: String?
     @Binding var isHiddenLoginView: Bool
@@ -160,11 +168,13 @@ struct UpgradeButton: View {
         }
             .onAppear(perform: {
                 print("------ messages left \(self.userID ?? "Error: user ID not set")")
+                // Blocks the page until the server answers
                 messagesLeftAmount = self.messages.getMessagesLeft(userID: self.userID ?? "Error: user ID not set")
             })
     }
 }
 
+// Last message of the user and last answer of BytePal
 struct MessageCellScrollView: View {
     @Binding var isHiddenLoginView: Bool
     @Binding var isHiddenHomeView: Bool
@@ -181,6 +191,7 @@ struct MessageCellScrollView: View {
                         isHiddenLoginView: self.$isHiddenLoginView,
                         isHiddenHomeView: self.$isHiddenHomeView,
                         messageCreator: .user(
+                            // Crashes when there is only one message in the list
                             message: self.messages.list[1]["content"] as! String))
                     HomeMessageCell(
                         isHiddenLoginView: self.$isHiddenLoginView,
