@@ -6,9 +6,11 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Bar at the top of the chat with the BytePal logo. Used by ChatView.swift.
 import SwiftUI
 
 //  User Inforamtion Bar (Top)
+// Only shows the logo, there is no information about the user in it
 struct UserBar: View{
     var body: some View {
         GeometryReader { geometry in
@@ -24,6 +26,7 @@ struct UserBar: View{
     }
 }
 
+// Preview for Xcode only
 struct UserBar_Previews: PreviewProvider {
     static var previews: some View {
         UserBar()

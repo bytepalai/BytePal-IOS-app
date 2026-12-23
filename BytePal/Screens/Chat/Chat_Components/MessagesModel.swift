@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Empty file, the Messages class is in MessageHistory.swift.
 import Foundation
 import SwiftUI
 

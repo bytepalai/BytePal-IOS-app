@@ -6,12 +6,17 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Gets the number of messages left for the user from the server. Added to the Messages class of MessageHistory.swift.
 import Foundation
 
+// Server calls about the messages
 extension Messages {
     
+    // Asks /messages_left for this user_id and returns the number as text.
+    // Called by updateHomeViewCards in HomeView.swift each time the home screen appears
     func getMessagesLeft(userID: String) -> String {
             var messagesLeftResponse: String?
+            // Used to wait for the answer, so the calling thread is blocked
             let semaphore = DispatchSemaphore (value: 0)
 
     //      Define header of POST Request
@@ -29,6 +34,7 @@ extension Messages {
             request.httpBody = dataPOST
             
     //      Define JSON response format
+            // The server sends the number as a string, not as an int
             struct responseStruct: Decodable {
                 var messages_left: String
             }
@@ -54,6 +60,7 @@ extension Messages {
             semaphore.wait()
             
             // Return loginStatus
+            // Crashes when the answer could not be read
             return messagesLeftResponse!
     }
 }
