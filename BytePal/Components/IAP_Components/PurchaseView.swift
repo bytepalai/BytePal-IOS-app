@@ -158,11 +158,17 @@ struct PurchaseView : View {
     }
     
     func termsTapped(){
-        
+        openPage(termsAndConditions)
     }
     
     func privacyTapped(){
-        
+        openPage(privacyPolicy)
+    }
+    
+    private func openPage(_ address: String){
+        if let url = URL(string: address) {
+            UIApplication.shared.open(url)
+        }
     }
     
     func purchaseProduct(skproduct : SKProduct){

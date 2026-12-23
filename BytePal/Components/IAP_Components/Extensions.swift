@@ -36,25 +36,7 @@ extension SKProduct {
         formatter.numberStyle = .currency
         formatter.locale = priceLocale
         let text = formatter.string(from: price)
-        let period = subscriptionPeriod!.unit
-        var periodString = ""
-        switch period {
-        case .day:
-            periodString = "day"
-        case .month: 
-            periodString = "month"
-        case .week:
-            periodString = "week"
-        case .year:
-            periodString = "year"
-        default:
-            break
-        }
-        let unitCount = subscriptionPeriod!.numberOfUnits
-        let unitString = unitCount == 1 ? periodString : "\(unitCount) \(periodString)s"
-        print("got called")
-        print("text", text)
-        return text!
-        //return (text ?? "") + "\nper \(unitString)"
+        // The period is not used by the card, and a product that is not a subscription has none
+        return text ?? ""
     }
 }

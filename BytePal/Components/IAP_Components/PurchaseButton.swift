@@ -26,12 +26,10 @@ struct PurchaseButton : View {
         
         Button(action: { 
             self.block()
-            print("price is", self.product.localizedPrice())
-            print(self.product.localizedPrice())
             //Spacer()
            
         }) {
-            IAPCard(price:String(self.product.localizedPrice()))
+            IAPCard(price:String(self.product.localizedPrice()), title: self.product.localizedTitle)
             //Spacer()
             
             //Text(product.localizedPrice()).lineLimit(nil).multilineTextAlignment(.center).font(.subheadline)

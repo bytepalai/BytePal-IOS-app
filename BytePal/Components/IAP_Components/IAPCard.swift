@@ -16,6 +16,12 @@ struct IAPCard: View {
     //var plan: String
     var price: String
     //var action: String
+    // Name of the product in the App Store
+    var title: String = ""
+    // Texts of this price. Outside of the US the price is not in MAPIAP and the card crashed, now it shows the App Store texts
+    var information: [String] {
+        return MAPIAP[price] ?? ["message1", title, price, "select"]
+    }
     
     
     var body: some View {
@@ -27,7 +33,7 @@ struct IAPCard: View {
             .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 0))
             .shadow(color: convertHextoRGB(hexColor: "000000").opacity(0.33), radius: 4, x: 3, y: 3)
         VStack {
-            Image(MAPIAP[price]![0])
+            Image(information[0])
                 .renderingMode(.original)
                 .resizable()
                 //.aspectRatio(contentMode: .fit)
@@ -36,15 +42,15 @@ struct IAPCard: View {
             
             HStack {
                 VStack(alignment: .leading) {
-                    Text(MAPIAP[price]![1])
+                    Text(information[1])
                         .font(.headline)
                         .foregroundColor(.secondary)
-                    Text(MAPIAP[price]![2])
+                    Text(information[2])
                         .font(.title)
                         .fontWeight(.black)
                         .foregroundColor(.primary)
                         .lineLimit(3)
-                    Text(MAPIAP[price]![3].uppercased())
+                    Text(information[3].uppercased())
                         .font(.largeTitle)
                         .foregroundColor(.secondary)
                 }

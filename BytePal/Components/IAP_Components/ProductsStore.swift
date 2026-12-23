@@ -25,13 +25,9 @@ class ProductsStore : ObservableObject {
     
     func initializeProducts(){
         IAPManager.shared.startWith(arrayOfIds: [subscription_1, subscription_2, subscription_3], sharedSecret: shared_secret) { products in
-            self.products = products
-            
-            var temp = self.products[0]
-            self.products[0] = self.products[2]
-            var temp2 = self.products[1]
-            self.products[1] = temp
-            self.products[2] = temp2
+            // Order of the purchase page, the biggest plan first. The App Store can return less than 3 products
+            let productOrder: [String] = [subscription_3, subscription_2, subscription_1]
+            self.products = productOrder.compactMap { id in products.first { $0.productIdentifier == id } }
         }
        
     }
