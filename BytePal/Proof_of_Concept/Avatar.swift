@@ -6,9 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Test page to choose the voice, the volume, the speed and the pitch of the IOS text to speech. Not used.
 import SwiftUI
 import Speech
 
+// Slider between 0 and 1 for one setting of the voice
 struct voiceSlider: View {
     var type: String
     @State public var value: Double = 0.1
@@ -22,8 +24,10 @@ struct voiceSlider: View {
     }
 }
 
+// Menu to choose the voice, shows the id of the chosen one
 struct voicePicker: View {
     var voiceName = ["Arthur", "Daniel", "Martha", "Aaron", "Fred", "Nicky", "Samantha", "Tessa", "Alex"]
+    // Name displayed and id of the voice in IOS
     var voiceMap = [
         "Arthur" : "com.apple.ttsbundle.siri_male_en-GB_compact",
         "Daniel" : "com.apple.ttsbundle.Daniel-compact",
@@ -50,7 +54,9 @@ struct voicePicker: View {
    }
 }
 
+// Page with the picture of the chatbot, the menu, the sliders and the button to speak
 struct Avatar: View {
+    // IOS accepts a volume from 0 to 1, a rate from 0 to 1 and a pitch from 0.5 to 2
     @State public var volume: Float = 1.0
     @State public var rate: Float = 0.4
     @State public var pitchMuliplier: Float = 1.0
@@ -69,6 +75,7 @@ struct Avatar: View {
          
      ]
     
+    // Speaking a fixed sentence with the chosen settings
     func speak() -> () {
         let utterance = AVSpeechUtterance(string: "Good afternoon, how are you.")
 //        utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.ttsbundle.siri_female_en-GB_compact")
@@ -77,6 +84,7 @@ struct Avatar: View {
         utterance.rate = self.rate
         utterance.pitchMultiplier = self.pitchMuliplier
         
+        // The synthesizer only lives in this function, so the voice can stop before the end
         let synthesizer = AVSpeechSynthesizer()
         synthesizer.speak(utterance)
     }
@@ -90,6 +98,7 @@ struct Avatar: View {
                     .size(CGSize(width: 132, height: 132))
                     .foregroundColor(Color(UIColor.white))
                     .shadow(radius: 7)
+                    // 375 is the width in points of the phone used for the design, 132 the size of the circle
                     .padding(EdgeInsets(top: 0, leading: (375/2)-(132/2), bottom: 0, trailing: 0))
                     Image("chatbot")
                         .resizable()
@@ -103,11 +112,13 @@ struct Avatar: View {
                    }
                 }
                 Text("Volume: \(self.volume)").font(.custom(fontStyle, size: 20))
+                // Goes up to 10 although IOS stops at 1
                 Slider(value: self.$volume, in: 0...10, step: 0.1)
                 Text("Rate: \(self.rate)").font(.custom(fontStyle, size: 20))
                 Slider(value: self.$rate, in: 0...1, step: 0.1)
                 Text("Pitch: \(self.pitchMuliplier)").font(.custom(fontStyle, size: 20))
                 Slider(value: self.$pitchMuliplier, in: 0...2, step: 0.1)
+                // Button to speak
                 Button(action: {
                     self.speak()
                 }){
@@ -130,6 +141,7 @@ struct Avatar: View {
     }
 }
 
+// Preview for Xcode only
 struct Avatar_Previews: PreviewProvider {
     static var previews: some View {
         Avatar()

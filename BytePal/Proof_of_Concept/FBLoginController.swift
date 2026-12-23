@@ -6,11 +6,14 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// First version of the Facebook login, replaced by LoginView.swift. Not in the Xcode target.
 import FBSDKLoginKit
 
+// Same class name as the one in LoginController.swift, so both files cannot be compiled together
 class SocialMediaAuth {
     
     // Facebook Single Sign On
+    // Opens the Facebook page and would return the user_id. It returns "" because the answer comes later
     func fbSSO() -> String {
         var id: String = ""
         var email: String = ""
@@ -25,6 +28,7 @@ class SocialMediaAuth {
             // Handeler FB Login
             
             // Set ID
+            // Crashes when the user cancels or when there is an error
             id = result!.token!.userID
             
             // Get user profile infromation
@@ -36,6 +40,7 @@ class SocialMediaAuth {
                 version: nil,
                 httpMethod: .get
             )
+            // Asking Facebook for the email and the name
             request.start(completionHandler: {connection, result, error in  // Send FBGraphAPI Request
                 
                 // Handeler for request
@@ -62,6 +67,7 @@ class SocialMediaAuth {
                 }
             })
             
+            // Runs before the answer of Facebook, so the email and the names are always empty here
             userID = BytePalAuth().facebookLogin(id: id, email: email, first_name: firstName, last_name: lastName)
             print("------------------------ USER ID (SM): \(userID)")
         }
@@ -69,12 +75,14 @@ class SocialMediaAuth {
         return userID
     }
     
+    // Logging out of Facebook on this phone
     func fbLogout(){
         let fbLoginManager: LoginManager = LoginManager()
         fbLoginManager.logOut()
     }
 }
 
+// Navigation state of the Facebook login
 class FBLogin: ObservableObject {
     @Published var isShowingChatView: Bool = false
 }

@@ -6,14 +6,17 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Test page showing if the phone has a network, not used. The app uses NetworkStatus in NetworkingController.swift.
 import SwiftUI
 import Network
 
+// Page with the state of the connection and a button to start watching it
 struct NetworkConnection: View {
     @State var connectionStatus: Bool = true
     @State var cellularDataStatus: Bool = true
     let monitor = NWPathMonitor()
     
+    // Watching the network. IOS calls the handler each time it changes
     func checkNetworkStatus() {
         self.monitor.pathUpdateHandler = { path in
             if path.status == .satisfied {
@@ -22,11 +25,14 @@ struct NetworkConnection: View {
                 self.connectionStatus = false
             }
 
+            // isExpensive is true on cellular data or on a personal hotspot
             self.cellularDataStatus = path.isExpensive ? true : false
         }
+        // The handler runs on this queue and changes the state of the view from there, not on the main thread
         let queue = DispatchQueue(label: "Monitor")
         self.monitor.start(queue: queue)
     }
+    // Only prints, used to check that the page is not blocked
     func press() {
         print("Press")
     }
@@ -51,6 +57,7 @@ struct NetworkConnection: View {
     }
 }
 
+// Preview for Xcode only
 struct NetworkConnection_Previews: PreviewProvider {
     static var previews: some View {
         NetworkConnection()

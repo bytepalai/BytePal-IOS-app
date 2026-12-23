@@ -9,8 +9,10 @@
 // Questions
 ////  - What are the underscores?
 
+// Test of the SwiftUI alignment guides, not used.
 import SwiftUI
 
+// Four words in a column, two of them moved
 struct AlignementGuidesView: View {
     var body: some View {
         GeometryReader { geometry in
@@ -30,6 +32,7 @@ struct AlignementGuidesView: View {
     }
 }
 
+// Coloured label used by the test above
 struct LabelView: View {
     var text: String
     var color: Color
@@ -47,6 +50,7 @@ struct LabelView: View {
     }
 }
 
+// Preview for Xcode only
 struct AlignementGuides_Previews: PreviewProvider {
     static var previews: some View {
         AlignementGuidesView()
