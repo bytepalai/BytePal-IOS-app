@@ -11,39 +11,34 @@ import Alamofire
 
 class Receipt {
     
-    static func sendReceipt(productID:String,
+    static func sendReceipt(userID:String,
+                            productID:String,
                             receiptUrl:String,
                             originalTransactionId:String,
                             purchaseDateMs:String,
                             expiresDateMs:String,
                             latestReceipt:String,
-                            webOrderLineItemId:String){
+                            webOrderLineItemId:String,
+                            isSubscribed:Bool,
+                            willAutoRenew:Bool){
         
         //      Define header of POST Request
         let urlRequest =  "\(API_HOSTNAME)/save_receipt"
-        var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/save_receipt")!,
-                                 timeoutInterval: Double.infinity)
-        
-        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpMethod = "POST"
         //Define body of POST Request
-        // Change this to the environment variable when the user logs in
-        let userID = "$2b$12$xJXcbdImoWCCa4oQlPO0J.Y0YhA0/y3NycPJAQfT.GevVxki4biXu"
         
         let parameters : Parameters = [
             "user_id": userID,
             "original_transaction_id":originalTransactionId,
             "expires_date_ms":expiresDateMs,
             "latest_receipt": latestReceipt,
-            "is_subscribed":"True",
-            "will_auto_renew":"True",
+            "is_subscribed": isSubscribed ? "True" : "False",
+            "will_auto_renew": willAutoRenew ? "True" : "False",
             "web_order_line_item_id":webOrderLineItemId,
             "purchase_date_ms":purchaseDateMs,
             "product_id": productID,
             "receipt_url":receiptUrl
         ]
         
-        print(parameters)
 
         let headers: HTTPHeaders = [
                    "Accept": "application/json"
@@ -56,8 +51,8 @@ class Receipt {
                    headers: headers
                   )
             .responseString  { response in
-                print(response.request) // original url request
-                print(response.response) // http url reponse
+                // The user_id and the receipt are not printed, the logs can be read from a computer
+                print("save_receipt status: \(String(describing: response.response?.statusCode))")
             
         }
         
