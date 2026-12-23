@@ -6,9 +6,12 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Signup page with email, first name, last name and password. Calls /register then /create_agent.
+// Opened by the envelope button in LoginView.swift.
 import SwiftUI
 import CoreData
 
+// Page with the four text fields and the Signup button
 struct SignupView: View {
     var width: CGFloat?
     var height: CGFloat?
@@ -26,6 +29,7 @@ struct SignupView: View {
     @State var lastName: String = ""
     @State var password: String = ""
     @State var isShowingSignupError: Bool = false
+    // Error text, it is set but this page does not display it
     @State var signupError: String = ""
     @State var isShowingChatView: Bool = false
     private let cornerRadious: CGFloat = 8
@@ -163,6 +167,7 @@ struct SignupView: View {
             })
     }
     
+    // Sends the four fields to /register, then creates the chatbot with createAgent. Blocks the thread until the server answers
     func signup () {
         print("---- test1")
         let semaphore = DispatchSemaphore (value: 0)
@@ -181,11 +186,13 @@ struct SignupView: View {
         request.httpMethod = "POST"
         request.httpBody = postData
     
+        // The server answers {"user_id": "..."} for a new account
         struct responseStruct: Decodable {
             var user_id: String
         }
 
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
+            // No network: signal() is missing so the wait below never ends and the app freezes
             guard let data = data else {
                 print(String(describing: error))
                 return
@@ -199,6 +206,7 @@ struct SignupView: View {
                     let userID: String = reponseObject.user_id
                     
                     // Init IAP
+                    // Wrong user_id, this is the one of Google and it is empty after an email signup
                     IAPManager.shared.initIAP(userID: self.googleDelegate.userID)
 
                     // Save user information to cache
@@ -255,6 +263,7 @@ struct SignupView: View {
         semaphore.wait()
     }
     
+    // Creates the chatbot of this user at /create_agent, then opens the chat only when it is new
     func createAgent(id: String) {
     
         var err: Int = 0
@@ -271,12 +280,14 @@ struct SignupView: View {
         request.httpMethod = "POST"
         request.httpBody = postData
 
+        // Not used, the answer is read as plain text
         struct createAgentStruct: Decodable {
             var user_id: String
         }
 
         // promise han dler (completion handler in Apple Dev Doc)
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
+            // No network: signal() is missing so the wait below never ends and the app freezes
             guard let data = data else {
                 print(String(describing: error))
                 return
