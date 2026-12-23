@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Test page to find the model of the iPhone, not used by the app. The result is used in Device.swift.
 import SwiftUI
 
+// The button displays the size in points of the screen and the models sharing it
 struct IdentifyDevice: View {
     @State var deviceType: String = ""
     

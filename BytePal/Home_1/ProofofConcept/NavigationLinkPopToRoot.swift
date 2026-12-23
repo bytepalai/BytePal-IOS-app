@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Test to come back to the first page from a page opened by another one. Not used by the app.
 import SwiftUI
 
+// First page. Putting isActive back to false closes all the pages above
 struct NavigationLinkPopToRoot: View {
     @State var isActive : Bool = false
 
@@ -25,6 +27,7 @@ struct NavigationLinkPopToRoot: View {
     }
 }
 
+// Second page, passes the binding to the third one
 struct ContentView2: View {
     @Binding var rootIsActive : Bool
 
@@ -37,6 +40,7 @@ struct ContentView2: View {
     }
 }
 
+// Third page, the button sets the binding to false to go back to the first page
 struct ContentView3: View {
     @Binding var shouldPopToRootView : Bool
 

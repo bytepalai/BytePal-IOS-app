@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Test of the format of a message, displayed with MessageView. Not in the Xcode target.
 import SwiftUI
 
+// Example conversation, the key is the position of the message
 let messageData: [Int: [String: Any]] = [
     0: [
         "id": UUID(),
@@ -41,6 +43,7 @@ let messageData: [Int: [String: Any]] = [
     ]
 ]
 
+// Displays the example conversation in a list
 struct MessagesJSONFormat: View {
     var body: some View {
         VStack {
@@ -54,6 +57,7 @@ struct MessagesJSONFormat: View {
     }
 }
 
+// Preview for Xcode only
 struct MessagesJSONFormat_Previews: PreviewProvider {
     static var previews: some View {
         MessagesJSONFormat()
