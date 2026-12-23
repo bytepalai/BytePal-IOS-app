@@ -7,8 +7,10 @@
 //
 
 import Foundation
+// Copy of the chat page to preview it in Xcode, nothing here calls the server.
 import SwiftUI
 
+// UserBarOnly on top of MessageHistoryOnly
 struct ChatViewOnly: View {
     
     var body: some View {
