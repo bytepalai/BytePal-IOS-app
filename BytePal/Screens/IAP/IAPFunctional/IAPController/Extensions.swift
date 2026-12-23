@@ -6,13 +6,16 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Text of the price and of the state of a subscription. Used by PurchaseButton.swift.
 import Foundation
 import StoreKit
 
 
 
+// Added to the products of the App Store
 extension SKProduct {
     
+    // Active, expired or not purchased, from the expiration date saved on this phone
     func subscriptionStatus() -> String {
         if let expDate = IAPManager.shared.expirationDateFor(productIdentifier) {
             let formatter = DateFormatter()
@@ -34,6 +37,8 @@ extension SKProduct {
         }
     }
     
+    // Price with the currency of the App Store account. IAPCard.swift only knows the dollar prices
+    // Crashes for a product that is not a subscription
     func localizedPrice() -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .currency
