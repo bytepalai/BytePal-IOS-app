@@ -6,10 +6,14 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Start of a common class for the network calls. Not used, each screen makes its own request.
+// The commented function below contains a cookie of webhook.site.
 import Foundation
 
+// Helper for the calls to the server
 class Networking {
     
+    // Endpoints that the commented function below would call
     enum endpoinType {
         case login
         case register
@@ -59,6 +63,7 @@ class Networking {
 //        semaphore.wait()
 //    }
     
+    // Converting a dictionary to a JSON string. It escapes the quotes, not like the JSON written by hand in the login
     func createJSON(data: [String: String]) -> String {
         let jsonData = try! JSONSerialization.data(withJSONObject: data)
         let jsonNSString = NSString(data: jsonData, encoding: String.Encoding.utf8.rawValue)
