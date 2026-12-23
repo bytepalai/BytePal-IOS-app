@@ -10,9 +10,11 @@ import Foundation
 
 var API_HOSTNAME: String = "https://api.bytepal.io"
 var Webpage_HOSTNAME: String = "https://www.bytepal.io"
-//var API_HOSTNAME: String = "http://34.73.221.176:8001/"
-var TEST_SERVER_API_HOSTNAME: String = "http://192.168.86.24:8080/"
 let navigationBarHeight: Int = 168
+// Seconds before a call to the server gives up. It was infinite, so the app stayed blocked on a bad network
+let requestTimeout: TimeInterval = 15
+// Displayed when the server did not answer
+let noAnswerMessage: String = "Unable to reach BytePal. Please check your network and try again"
 
 struct IDResponse: Codable {
     var user_id: String

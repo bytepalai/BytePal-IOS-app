@@ -15,17 +15,12 @@ extension Messages {
             let semaphore = DispatchSemaphore (value: 0)
 
     //      Define header of POST Request
-            var request = URLRequest(url: URL(string: "\(TEST_SERVER_API_HOSTNAME)/messages_left")!,timeoutInterval: Double.infinity)
+            var request = URLRequest(url: URL(string: "\(TEST_SERVER_API_HOSTNAME)messages_left")!,timeoutInterval: requestTimeout)
             request.addValue("application/json", forHTTPHeaderField: "Content-Type")
             request.httpMethod = "POST"
             
     //      Define body of POST Request
-            let parameters = """
-            {
-            \"user_id\": \"\(userID)\"
-            }
-            """
-            let dataPOST = parameters.data(using: .utf8)
+            let dataPOST = Networking().createJSON(data: ["user_id": userID]).data(using: .utf8)
             request.httpBody = dataPOST
             
     //      Define JSON response format
@@ -38,6 +33,8 @@ extension Messages {
     //          Handle response
                 guard let data = data else {
                     print(String(describing: error))
+                    // Without this signal the wait below never ends and the app freezes
+                    semaphore.signal()
                     return
                 }
                 do {
@@ -54,19 +51,22 @@ extension Messages {
             semaphore.wait()
             
             // Return loginStatus
-            return messagesLeftResponse!
+            // The answer can be missing, for example without a network
+            return messagesLeftResponse ?? "Error: Unable to get number of messages left"
     }
         
     func getMessagesLeft() -> Int{
         var messagesLeftNum: Int = -1
         let semaphore = DispatchSemaphore (value: 0)
 
-        var request = URLRequest(url: URL(string: "http://\(TEST_SERVER_API_HOSTNAME)/messages_left")!,timeoutInterval: Double.infinity)
+        var request = URLRequest(url: URL(string: "\(TEST_SERVER_API_HOSTNAME)messages_left")!,timeoutInterval: requestTimeout)
         request.httpMethod = "GET"
 
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
             guard let data = data else {
                 print(String(describing: error))
+                // Without this signal the wait below never ends and the app freezes
+                semaphore.signal()
                 return
             }
             messagesLeftNum = Int(String(data: data, encoding: .utf8)!) ?? -1

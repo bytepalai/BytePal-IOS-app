@@ -38,14 +38,15 @@ struct NavigationBar: View {
     var body: some View {
         GeometryReader { geometry in
             HStack {
-                NavigationLink(destination: HomeView().environment(\.managedObjectContext, moc) .environmentObject(userInformation).environmentObject(messages).environmentObject(googleDelegate)){
+                // Home and chat replace each other in ContentView.swift. Before, each tap opened one more page on top
+                Button(action: { self.userInformation.isShowingHomeView = true }){
                     Image(systemName: "house.fill")
                         .font(.system(size: 34))
                         .foregroundColor(convertHextoRGB(hexColor: "EAEEED"))
                         .padding(EdgeInsets(top: 0, leading: 0, bottom: 32, trailing: 64))
                         .shadow(color: convertHextoRGB(hexColor: "000000").opacity(0.48), radius: 3, x: 3, y: 7)
                 }
-                NavigationLink(destination: ChatView().environment(\.managedObjectContext, moc).environmentObject(userInformation).environmentObject(messages).environmentObject(googleDelegate)){
+                Button(action: { self.userInformation.isShowingHomeView = false }){
                     Image(systemName: "bubble.left.fill")
                         .font(.system(size: 34))
                         .foregroundColor(convertHextoRGB(hexColor: "EAEEED"))

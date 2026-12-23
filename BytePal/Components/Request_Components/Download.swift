@@ -13,6 +13,7 @@ import AVFoundation
 class Download {
     
     static func downloadWav(url: String, parameters:Parameters,
+                            failure: @escaping () -> Void,
                             completion: @escaping (String, String) -> Void) {
         
         let headers: HTTPHeaders = [
@@ -26,7 +27,6 @@ class Download {
             
         }
         
-        print("start")
         AF.download(
             url,
             method: .post,
@@ -40,16 +40,15 @@ class Download {
             })
             .responseData { response in
                 
-                print(response)
-                if response.error == nil, let voicePath = response.fileURL?.path {
-                    print("stop")
-                    print(voicePath)
-                    if let message = response.response?.allHeaderFields["message"] as? String {
-                        print(message)
-                        completion(message, voicePath)
-                        print(message, voicePath)
-                    }
-                    
+                // The newer branches read the text in the header "text", so both names are accepted
+                let headerFields = response.response?.allHeaderFields
+                if response.error == nil, response.response?.statusCode == 200, let voicePath = response.fileURL?.path,
+                    let message = (headerFields?["message"] ?? headerFields?["text"]) as? String {
+                    completion(message, voicePath)
+                } else {
+                    // Telling the chat that there is no answer, before nothing happened
+                    print("Error: no answer from /interact. \(String(describing: response.error?.localizedDescription))")
+                    failure()
                 }
         }
         

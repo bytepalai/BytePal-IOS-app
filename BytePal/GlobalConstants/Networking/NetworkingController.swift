@@ -16,48 +16,29 @@ class Networking {
         case interact
     }
     
-//    func post(endpointName: String, data: [String: String]) ->
-//        String {
-//        let semaphore = DispatchSemaphore (value: 0)
-//        var errorMessage = ""
-//
-//        let parameters = self.createJSON(data: data)
-//        let postData = parameters.data(using: .utf8)
-//        var request = URLRequest(url: URL(string: "https://webhook.site/4f91114f-dd94-4561-8e53-f25051252002")!,timeoutInterval: Double.infinity)
-//        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-//        request.addValue("laravel_session=FxGC1WedUank4QrxSoXk1QyW2t0ZmFrN7tW7gRbg", forHTTPHeaderField: "Cookie")
-//
-//        request.httpMethod = "POST"
-//        request.httpBody = postData
-//
-//        let task = URLSession.shared.dataTask(with: request) { data, response, error in
-//                    guard let data = data else {
-//                        print(String(describing: error))
-//                        return
-//                    }
-//                    do {
-//                        if String(data: data, encoding: .utf8)! == "Wrong Password" {
-//                            print(" --------------- Wrong Password ---------------")
-//                            errorMessage = "Wrong email or password"
-//                        } else {
-//                            // Set user_id
-//                            let reponseObject = try JSONDecoder().decode(responseStruct.self, from: data)
-//                            let user_id: String = reponseObject.user_id
-//
-//                            print(" --------------- USER ID Response \(user_id) ---------------")
-//                            self.userinfo.userID = user_id
-//        //              Go to ChatView
-//                            self.isShowingChatView = true
-//                        }
-//                    } catch {
-//                        print(error)
-//                    }
-//                    semaphore.signal()
-//                }
-//
-//        task.resume()
-//        semaphore.wait()
-//    }
+    // Answer of a POST request, given on the main thread. text is nil when nothing usable came back
+    typealias Answer = (_ text: String?) -> Void
+    
+    // Sends the fields as JSON to one path of the server, without blocking the screen
+    func post(_ path: String, data: [String: String], completion: @escaping Answer) {
+        var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/\(path)")!, timeoutInterval: requestTimeout)
+        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpMethod = "POST"
+        request.httpBody = self.createJSON(data: data).data(using: .utf8)
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            let text: String? = data.flatMap { String(data: $0, encoding: .utf8) }
+            DispatchQueue.main.async { completion(text) }
+        }.resume()
+    }
+    
+    // Reads user_id in the answer of a login, or "" when it is not there
+    static func userID(in text: String?) -> String {
+        struct responseStruct: Decodable {
+            var user_id: String
+        }
+        guard let data = text?.data(using: .utf8) else { return "" }
+        return (try? JSONDecoder().decode(responseStruct.self, from: data))?.user_id ?? ""
+    }
     
     func createJSON(data: [String: String]) -> String {
         let jsonData = try! JSONSerialization.data(withJSONObject: data)

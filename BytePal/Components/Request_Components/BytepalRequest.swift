@@ -13,6 +13,7 @@ import Alamofire
 class MakeRequest {
     static func sendMessage(message: String,
                             userID: String,
+                            failure: @escaping () -> Void,
                             completion: @escaping (String, String) -> Void) {
         
         var responseFromChatBot: String?
@@ -20,13 +21,7 @@ class MakeRequest {
         //      Define header of POST Request
         let urlRequest =  "\(API_HOSTNAME)/interact"
         
-        var request = URLRequest(url: URL(string: "\(API_HOSTNAME)/interact")!,
-                                 timeoutInterval: Double.infinity)
-        
-        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpMethod = "POST"
         //Define body of POST Request
-        //let userID = "$2b$12$6r5AA4ajhiPSXJBbRVjk3eaeddkG20bNpENxaACMVljiE8yX3UqKu"
         
         let parameters: Parameters = [
             "user_id": userID,
@@ -34,11 +29,10 @@ class MakeRequest {
             "type":"user"
         ]
         
-        Download.downloadWav(url: urlRequest, parameters:parameters){
+        Download.downloadWav(url: urlRequest, parameters:parameters, failure: failure){
             response1, response2 in
             responseFromChatBot = response1
             voicePath = response2
-            print("answer", responseFromChatBot!)
             completion(responseFromChatBot!, voicePath!)
             //semaphore.signal()
         }
