@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Contact page, only shows the word Contact for now. Linked by SettingsNavigation in Navigation.swift.
 import SwiftUI
 
+// Empty page to fill
 struct ContactSettingsView: View {
     var body: some View {
         Text("Contact")
@@ -15,6 +17,7 @@ struct ContactSettingsView: View {
     }
 }
 
+// Preview for Xcode only
 struct ContactSettingsView_Previews: PreviewProvider {
     static var previews: some View {
         ContactSettingsView()
