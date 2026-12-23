@@ -1,6 +1,8 @@
 import Foundation
+// Copy of the login page to preview it in Xcode, the buttons do nothing.
 import SwiftUI
 
+// Same layout as LoginView.swift, change both when the layout changes
 struct LoginViewOnly: View {
     
     @State var email: String = ""
