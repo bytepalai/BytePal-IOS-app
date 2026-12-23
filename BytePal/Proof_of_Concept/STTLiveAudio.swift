@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Test of speech to text with the microphone, copied from the Apple example. Everything is commented.
 import SwiftUI
 import Speech
 import Foundation
