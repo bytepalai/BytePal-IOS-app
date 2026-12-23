@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		3D1A82F69F327759B7F79DDE /* FacebookLogin in Frameworks */ = {isa = PBXBuildFile; productRef = 0BA625B5DEA46756B408C00C /* FacebookLogin */; };
+		4137131B5A67B857FB7B50F5 /* PushNotifications in Frameworks */ = {isa = PBXBuildFile; productRef = 95D7A709196661A6C0BDD33E /* PushNotifications */; };
+		44B0890AFEE2A69A424C5EFB /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8C8F3C724D38DE69DAFAD92A /* Foundation.framework */; };
 		5E13054A24F9F57A00DDF48E /* IAPCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E13054924F9F57900DDF48E /* IAPCard.swift */; };
 		5E13054C24FEAB2700DDF48E /* MapIAP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E13054B24FEAB2700DDF48E /* MapIAP.swift */; };
 		5E13055024FEDAE300DDF48E /* SendReceipt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E13054F24FEDAE300DDF48E /* SendReceipt.swift */; };
@@ -24,12 +27,14 @@
 		5E86E57624F6D06C00D63448 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E86E57024F6D06C00D63448 /* Extensions.swift */; };
 		5E86E57724F6D06C00D63448 /* ProductsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E86E57124F6D06C00D63448 /* ProductsStore.swift */; };
 		5E86E57A24F6D15400D63448 /* IAPView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E86E57924F6D15400D63448 /* IAPView.swift */; };
+		5E86E57D24F6D06C00D63449 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E86E57C24F6D06C00D63449 /* Secrets.swift */; };
 		5EC57F8624F57FF100A81974 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC57F8524F57FF100A81974 /* ChatView.swift */; };
 		5EC57F8C24F5843200A81974 /* UserBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC57F8B24F5843200A81974 /* UserBar.swift */; };
 		5EC57F8E24F5849600A81974 /* MessageBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC57F8D24F5849600A81974 /* MessageBubble.swift */; };
 		5EC57F9024F5960D00A81974 /* MessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC57F8F24F5960D00A81974 /* MessageView.swift */; };
 		5EC57F9224F5966600A81974 /* MessageInformation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC57F9124F5966600A81974 /* MessageInformation.swift */; };
 		5EC57F9524F5974300A81974 /* MessageHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC57F9424F5974300A81974 /* MessageHistory.swift */; };
+		609E5CD52311136C8FCAE2C6 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 91343ACACE61EC513D050AA1 /* Alamofire */; };
 		6C1B3AD224F28F5A005961EA /* ColorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C1B3AD024F28F5A005961EA /* ColorController.swift */; };
 		6C1B3AD324F28F5A005961EA /* ColorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C1B3AD124F28F5A005961EA /* ColorModel.swift */; };
 		6C34D69624DB1F9100BD2489 /* Forms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C34D69524DB1F9100BD2489 /* Forms.swift */; };
@@ -93,11 +98,25 @@
 		6CE09CB4254395C100936120 /* BytePalTextFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE09CB1254395C100936120 /* BytePalTextFieldView.swift */; };
 		6CE09CB5254395C100936120 /* BytePalSecureTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE09CB2254395C100936120 /* BytePalSecureTextField.swift */; };
 		6CE09CB6254395C100936120 /* BytePalButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE09CB3254395C100936120 /* BytePalButton.swift */; };
-		AD9407E26B6BE5E55CE7CB19 /* Pods_BytePal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73EFA73C52471519B2EB2AF4 /* Pods_BytePal.framework */; };
+		CA48D69C9CBDFDD079A4F533 /* BytePalUnitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC670264A64900BF8DB37F81 /* BytePalUnitTests.swift */; };
+		D4B1A8ABF13BEC0851801444 /* FacebookCore in Frameworks */ = {isa = PBXBuildFile; productRef = 645FDE4A38B521FFBB08DD00 /* FacebookCore */; };
+		D7C944D0A24850E7397FC582 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 31933EE02B09DB98B0DC1CB5 /* GoogleSignIn */; };
+		F37EB71BC67230269DB7E1EB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D2AA457C385071A994300EA1 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		AE0AE67E91A6E9CE2B342A89 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6CA6AD97248365B300724EE3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6CA6AD9E248365B300724EE3;
+			remoteInfo = BytePal;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
-		1401038A1234D5C498C570B9 /* Pods-BytePal.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BytePal.debug.xcconfig"; path = "Target Support Files/Pods-BytePal/Pods-BytePal.debug.xcconfig"; sourceTree = "<group>"; };
+		6CC3505C24DA256E0036808C /* BytePal.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = BytePal.xcdatamodel; sourceTree = "<group>"; };
+		420270AF9BD99AC8E74DB38C /* BytePal 2.xcdatamodel */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcdatamodel; path = "BytePal 2.xcdatamodel"; sourceTree = "<group>"; };
 		5E13054924F9F57900DDF48E /* IAPCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPCard.swift; sourceTree = "<group>"; };
 		5E13054B24FEAB2700DDF48E /* MapIAP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapIAP.swift; sourceTree = "<group>"; };
 		5E13054F24FEDAE300DDF48E /* SendReceipt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendReceipt.swift; sourceTree = "<group>"; };
@@ -117,6 +136,7 @@
 		5E86E57024F6D06C00D63448 /* Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		5E86E57124F6D06C00D63448 /* ProductsStore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductsStore.swift; sourceTree = "<group>"; };
 		5E86E57924F6D15400D63448 /* IAPView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPView.swift; sourceTree = "<group>"; };
+		5E86E57C24F6D06C00D63449 /* Secrets.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
 		5EC57F8524F57FF100A81974 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
 		5EC57F8B24F5843200A81974 /* UserBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserBar.swift; sourceTree = "<group>"; };
 		5EC57F8D24F5849600A81974 /* MessageBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubble.swift; sourceTree = "<group>"; };
@@ -177,7 +197,6 @@
 		6CC3505824DA256E0036808C /* SceneDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		6CC3505924DA256E0036808C /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		6CC3505A24DA256E0036808C /* BytePal.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; path = BytePal.entitlements; sourceTree = "<group>"; };
-		6CC3505C24DA256E0036808C /* BytePal.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = BytePal.xcdatamodel; sourceTree = "<group>"; };
 		6CC3505D24DA256F0036808C /* ContentView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		6CC3505E24DA256F0036808C /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6CCCEA7424DA6AEA002DC3F6 /* NetworkingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkingController.swift; sourceTree = "<group>"; };
@@ -187,11 +206,13 @@
 		6CE09C9E2543937100936120 /* MessagesModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessagesModel.swift; sourceTree = "<group>"; };
 		6CE09C9F2543937200936120 /* MessagesController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessagesController.swift; sourceTree = "<group>"; };
 		6CE09CAE2543949900936120 /* ButtonStyles.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ButtonStyles.swift; sourceTree = "<group>"; };
-		6CE09CB1254395C100936120 /* BytePalTextFieldView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = BytePalTextFieldView.swift; path = ../../../BytePal_Fiver_UI/BytePal/BytePal/SharedViews/BytePalTextFieldView.swift; sourceTree = "<group>"; };
-		6CE09CB2254395C100936120 /* BytePalSecureTextField.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = BytePalSecureTextField.swift; path = ../../../BytePal_Fiver_UI/BytePal/BytePal/SharedViews/BytePalSecureTextField.swift; sourceTree = "<group>"; };
-		6CE09CB3254395C100936120 /* BytePalButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = BytePalButton.swift; path = ../../../BytePal_Fiver_UI/BytePal/BytePal/SharedViews/BytePalButton.swift; sourceTree = "<group>"; };
-		73EFA73C52471519B2EB2AF4 /* Pods_BytePal.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BytePal.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		ACB5F9E07E271CEB1281AD55 /* Pods-BytePal.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BytePal.release.xcconfig"; path = "Target Support Files/Pods-BytePal/Pods-BytePal.release.xcconfig"; sourceTree = "<group>"; };
+		6CE09CB1254395C100936120 /* BytePalTextFieldView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = BytePalTextFieldView.swift; path = BytePal/Components/BytePalTextFieldView.swift; sourceTree = SOURCE_ROOT; };
+		6CE09CB2254395C100936120 /* BytePalSecureTextField.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = BytePalSecureTextField.swift; path = BytePal/Components/BytePalSecureTextField.swift; sourceTree = SOURCE_ROOT; };
+		6CE09CB3254395C100936120 /* BytePalButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = BytePalButton.swift; path = BytePal/Components/BytePalButton.swift; sourceTree = SOURCE_ROOT; };
+		8C8F3C724D38DE69DAFAD92A /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		D2AA457C385071A994300EA1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		DC670264A64900BF8DB37F81 /* BytePalUnitTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BytePalUnitTests.swift; sourceTree = "<group>"; };
+		F52D05DE12485BF2E5AD0BD2 /* BytePalUnitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BytePalUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -199,19 +220,40 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AD9407E26B6BE5E55CE7CB19 /* Pods_BytePal.framework in Frameworks */,
 				6C43701E2489F5C70066CB51 /* StoreKit.framework in Frameworks */,
+				D7C944D0A24850E7397FC582 /* GoogleSignIn in Frameworks */,
+				D4B1A8ABF13BEC0851801444 /* FacebookCore in Frameworks */,
+				3D1A82F69F327759B7F79DDE /* FacebookLogin in Frameworks */,
+				609E5CD52311136C8FCAE2C6 /* Alamofire in Frameworks */,
+				4137131B5A67B857FB7B50F5 /* PushNotifications in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1E14A2BAF019D53A447862C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44B0890AFEE2A69A424C5EFB /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		006EAD539268DBDE85FA3CE7 /* BytePalUnitTests */ = {
+			isa = PBXGroup;
+			children = (
+				DC670264A64900BF8DB37F81 /* BytePalUnitTests.swift */,
+			);
+			name = BytePalUnitTests;
+			path = BytePalUnitTests;
+			sourceTree = "<group>";
+		};
 		465F38DA2D6F5B20677C6E6C /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				6C43701D2489F5C70066CB51 /* StoreKit.framework */,
-				73EFA73C52471519B2EB2AF4 /* Pods_BytePal.framework */,
+				9CECB069383FB5DE3BB18069 /* iOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -228,6 +270,7 @@
 			isa = PBXGroup;
 			children = (
 				5E86E56C24F6D06C00D63448 /* Constants.swift */,
+				5E86E57C24F6D06C00D63449 /* Secrets.swift */,
 				5E86E56D24F6D06C00D63448 /* PurchaseView.swift */,
 				5E86E56E24F6D06C00D63448 /* IAPManager.swift */,
 				5E86E56F24F6D06C00D63448 /* PurchaseButton.swift */,
@@ -343,8 +386,8 @@
 			children = (
 				6CA6ADA1248365B300724EE3 /* BytePal */,
 				6CA6ADA0248365B300724EE3 /* Products */,
-				8F64C6E9538D9D39F190F9F1 /* Pods */,
 				465F38DA2D6F5B20677C6E6C /* Frameworks */,
+				006EAD539268DBDE85FA3CE7 /* BytePalUnitTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -352,6 +395,7 @@
 			isa = PBXGroup;
 			children = (
 				6CA6AD9F248365B300724EE3 /* BytePal.app */,
+				F52D05DE12485BF2E5AD0BD2 /* BytePalUnitTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -374,6 +418,7 @@
 				6CC3505224DA23A30036808C /* Config */,
 				6C5CEA1624D900E7004DCAB0 /* ProofofConcept */,
 				6C5CE9E324D8FF3A004DCAB0 /* Assets.xcassets */,
+				D2AA457C385071A994300EA1 /* PrivacyInfo.xcprivacy */,
 			);
 			path = BytePal;
 			sourceTree = "<group>";
@@ -522,34 +567,55 @@
 			path = HomeComponent;
 			sourceTree = "<group>";
 		};
-		8F64C6E9538D9D39F190F9F1 /* Pods */ = {
+		9CECB069383FB5DE3BB18069 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
-				1401038A1234D5C498C570B9 /* Pods-BytePal.debug.xcconfig */,
-				ACB5F9E07E271CEB1281AD55 /* Pods-BytePal.release.xcconfig */,
+				8C8F3C724D38DE69DAFAD92A /* Foundation.framework */,
 			);
-			path = Pods;
+			name = iOS;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2909E8419D51147DD2FA5E94 /* BytePalUnitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 32822DAF3C105137E6A23A2B /* Build configuration list for PBXNativeTarget "BytePalUnitTests" */;
+			buildPhases = (
+				99C13C0EC040DF08DCDA75C4 /* Sources */,
+				A1E14A2BAF019D53A447862C /* Frameworks */,
+				09D4F05F219858A3251B65BA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				94F84D7239B15D4C8F9D85D2 /* PBXTargetDependency */,
+			);
+			name = BytePalUnitTests;
+			productName = BytePalUnitTests;
+			productReference = F52D05DE12485BF2E5AD0BD2 /* BytePalUnitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		6CA6AD9E248365B300724EE3 /* BytePal */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6CA6ADB3248365B400724EE3 /* Build configuration list for PBXNativeTarget "BytePal" */;
 			buildPhases = (
-				9CA0A8DA56E84C932F7EF17E /* [CP] Check Pods Manifest.lock */,
 				6CA6AD9B248365B300724EE3 /* Sources */,
 				6CA6AD9C248365B300724EE3 /* Frameworks */,
 				6CA6AD9D248365B300724EE3 /* Resources */,
-				DDC115FE22FB11823F12F5BE /* [CP] Embed Pods Frameworks */,
-				81E11A59CA280E01AD297DE5 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = BytePal;
+			packageProductDependencies = (
+				31933EE02B09DB98B0DC1CB5 /* GoogleSignIn */,
+				645FDE4A38B521FFBB08DD00 /* FacebookCore */,
+				0BA625B5DEA46756B408C00C /* FacebookLogin */,
+				91343ACACE61EC513D050AA1 /* Alamofire */,
+				95D7A709196661A6C0BDD33E /* PushNotifications */,
+			);
 			productName = BytePal;
 			productReference = 6CA6AD9F248365B300724EE3 /* BytePal.app */;
 			productType = "com.apple.product-type.application";
@@ -579,16 +645,30 @@
 				Base,
 			);
 			mainGroup = 6CA6AD96248365B300724EE3;
+			packageReferences = (
+				0E74C4571D15683B870F26BF /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				2F47DA3A706CFCE540FCA27D /* XCRemoteSwiftPackageReference "facebook-ios-sdk" */,
+				CE69B1C8874CF1492901DCBD /* XCRemoteSwiftPackageReference "Alamofire" */,
+				BDCB7EA5196E434B45204029 /* XCRemoteSwiftPackageReference "push-notifications-swift" */,
+			);
 			productRefGroup = 6CA6ADA0248365B300724EE3 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				6CA6AD9E248365B300724EE3 /* BytePal */,
+				2909E8419D51147DD2FA5E94 /* BytePalUnitTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		09D4F05F219858A3251B65BA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		6CA6AD9D248365B300724EE3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -596,69 +676,11 @@
 				5E19CBD824F4179E005CAAD5 /* flowtron_v2.wav in Resources */,
 				6C5CE9F824D8FF3C004DCAB0 /* Assets.xcassets in Resources */,
 				6C5CEA0324D8FF3C004DCAB0 /* LaunchScreen.storyboard in Resources */,
+				F37EB71BC67230269DB7E1EB /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		81E11A59CA280E01AD297DE5 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-BytePal/Pods-BytePal-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-BytePal/Pods-BytePal-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-BytePal/Pods-BytePal-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		9CA0A8DA56E84C932F7EF17E /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-BytePal-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		DDC115FE22FB11823F12F5BE /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-BytePal/Pods-BytePal-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-BytePal/Pods-BytePal-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-BytePal/Pods-BytePal-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		6CA6AD9B248365B300724EE3 /* Sources */ = {
@@ -735,6 +757,7 @@
 				6CC34FE524DA0A3F0036808C /* HomeModel.swift in Sources */,
 				6C1B3AD224F28F5A005961EA /* ColorController.swift in Sources */,
 				5E86E57224F6D06C00D63448 /* Constants.swift in Sources */,
+				5E86E57D24F6D06C00D63449 /* Secrets.swift in Sources */,
 				5E13054A24F9F57A00DDF48E /* IAPCard.swift in Sources */,
 				6CE09C97254392F700936120 /* HomeMessageCell.swift in Sources */,
 				6CC3501D24DA1DDB0036808C /* Navigation.swift in Sources */,
@@ -750,9 +773,44 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		99C13C0EC040DF08DCDA75C4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA48D69C9CBDFDD079A4F533 /* BytePalUnitTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		94F84D7239B15D4C8F9D85D2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = BytePal;
+			target = 6CA6AD9E248365B300724EE3 /* BytePal */;
+			targetProxy = AE0AE67E91A6E9CE2B342A89 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		3644A739CA30C369ADD382FD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.bytepal.BytePalUnitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BytePal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BytePal";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		6CA6ADB1248365B400724EE3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -803,7 +861,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -857,7 +915,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -869,7 +927,6 @@
 		};
 		6CA6ADB4248365B400724EE3 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 1401038A1234D5C498C570B9 /* Pods-BytePal.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -883,6 +940,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.10;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = "BytePal-AI";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -893,7 +954,6 @@
 		};
 		6CA6ADB5248365B400724EE3 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = ACB5F9E07E271CEB1281AD55 /* Pods-BytePal.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -907,6 +967,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.10;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = "BytePal-AI";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
@@ -914,9 +978,35 @@
 			};
 			name = Release;
 		};
+		F8D4AE15E13EEFB2BD0F5137 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.bytepal.BytePalUnitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BytePal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BytePal";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		32822DAF3C105137E6A23A2B /* Build configuration list for PBXNativeTarget "BytePalUnitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3644A739CA30C369ADD382FD /* Release */,
+				F8D4AE15E13EEFB2BD0F5137 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		6CA6AD9A248365B300724EE3 /* Build configuration list for PBXProject "BytePal" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -937,13 +1027,77 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		0E74C4571D15683B870F26BF /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.1.0;
+			};
+		};
+		2F47DA3A706CFCE540FCA27D /* XCRemoteSwiftPackageReference "facebook-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/facebook/facebook-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 19.1.0;
+			};
+		};
+		BDCB7EA5196E434B45204029 /* XCRemoteSwiftPackageReference "push-notifications-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pusher/push-notifications-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.1.0;
+			};
+		};
+		CE69B1C8874CF1492901DCBD /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.12.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0BA625B5DEA46756B408C00C /* FacebookLogin */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F47DA3A706CFCE540FCA27D /* XCRemoteSwiftPackageReference "facebook-ios-sdk" */;
+			productName = FacebookLogin;
+		};
+		31933EE02B09DB98B0DC1CB5 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0E74C4571D15683B870F26BF /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		645FDE4A38B521FFBB08DD00 /* FacebookCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F47DA3A706CFCE540FCA27D /* XCRemoteSwiftPackageReference "facebook-ios-sdk" */;
+			productName = FacebookCore;
+		};
+		91343ACACE61EC513D050AA1 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CE69B1C8874CF1492901DCBD /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+		95D7A709196661A6C0BDD33E /* PushNotifications */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BDCB7EA5196E434B45204029 /* XCRemoteSwiftPackageReference "push-notifications-swift" */;
+			productName = PushNotifications;
+		};
+/* End XCSwiftPackageProductDependency section */
+
 /* Begin XCVersionGroup section */
 		6CC3505B24DA256E0036808C /* BytePal.xcdatamodeld */ = {
 			isa = XCVersionGroup;
 			children = (
 				6CC3505C24DA256E0036808C /* BytePal.xcdatamodel */,
+				420270AF9BD99AC8E74DB38C /* BytePal 2.xcdatamodel */,
 			);
-			currentVersion = 6CC3505C24DA256E0036808C /* BytePal.xcdatamodel */;
+			currentVersion = 420270AF9BD99AC8E74DB38C /* BytePal 2.xcdatamodel */;
 			path = BytePal.xcdatamodeld;
 			sourceTree = "<group>";
 			versionGroupType = wrapper.xcdatamodel;
