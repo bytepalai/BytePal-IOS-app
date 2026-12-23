@@ -6,6 +6,8 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Login screen and first page of the app: email login, and the Facebook, Google and signup buttons.
+// Shown by ContentView.swift, goes to ChatView or SignupView.
 import Foundation
 import SwiftUI
 import CoreData
@@ -13,6 +15,7 @@ import FBSDKCoreKit
 import FBSDKLoginKit
 import GoogleSignIn
 
+// Logo and BytePal name at the top of the login screen
 struct LargeLogo: View {
     var body: some View {
         VStack {
@@ -38,6 +41,7 @@ struct LargeLogo: View {
     }
 }
 
+// Look of the Login button. The action is in LoginView below
 struct LoginButtonView: View {
     var body: some View {
         Text("Login")
@@ -61,7 +65,9 @@ struct LoginButtonView: View {
     }
 }
 
+// Facebook button. Logs in on Facebook, gets the user_id from /facebook then opens the chat
 struct FacebookLogin: View {
+    // container is never set and never used
     var container: NSPersistentContainer!
     @FetchRequest(entity: User.entity(), sortDescriptors: []) var UserInformationCoreData: FetchedResults<User>
     @Environment(\.managedObjectContext) var moc
@@ -69,6 +75,7 @@ struct FacebookLogin: View {
     @State var isShowingChatView = false
     var socialMediaAuth: SocialMediaAuth = SocialMediaAuth()
 
+    // Opens the Facebook page then sends the Facebook id and email to the server
     func loginFB() {
         var id: String = ""
         var email: String = ""
@@ -76,8 +83,10 @@ struct FacebookLogin: View {
         var lastName: String = ""
         var userID: String = ""
         
+        // Logging out first so the user can choose another Facebook account
         let fbLoginManager: LoginManager = LoginManager()
         fbLoginManager.logOut()
+        // Opening the Facebook page and asking only for the email permission
         fbLoginManager.logIn(permissions: ["email"], from: UIApplication.shared.windows.last?.rootViewController) { (result, error) -> Void in
             
             // Handeler FB Login
@@ -132,6 +141,7 @@ struct FacebookLogin: View {
         }
     }
     
+    // Blue round button with the letter f. The NavigationLink is invisible and opens the chat when isShowingChatView is true
     var body: some View {
         Button(action: {
             self.loginFB()
@@ -153,6 +163,7 @@ struct FacebookLogin: View {
     }
 }
 
+// Google button. The sign in answer arrives in GoogleDelegate, then onAppear below copies it and opens the chat
 struct GoogleLogin: View {
     var container: NSPersistentContainer!
     @FetchRequest(entity: User.entity(), sortDescriptors: []) var UserInformationCoreData: FetchedResults<User>
@@ -162,6 +173,7 @@ struct GoogleLogin: View {
     @State var isShowingChatView = false
     var socialMediaAuth: SocialMediaAuth = SocialMediaAuth()
     
+    // Both branches show the same button. Reading signedIn redraws the view after the sign in, which runs onAppear again
     var body: some View {
         VStack {
             Group {
@@ -196,6 +208,7 @@ struct GoogleLogin: View {
                             .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
                     }
                 }
+            // Runs when the button appears, before the sign in and again after it
             }.onAppear(perform: {
                 if(GIDSignIn.sharedInstance()?.currentUser != nil){
 
@@ -204,6 +217,7 @@ struct GoogleLogin: View {
                         let userInformation: User = User(context: self.moc)
                         userInformation.id = self.googleDelegate.userID
                         try? self.moc.save()
+                        // Opening the chat
                         self.isShowingChatView = true
                     }
                     self.isShowingChatView = self.googleDelegate.signedIn
@@ -214,6 +228,7 @@ struct GoogleLogin: View {
     }
 }
 
+// Email and password fields with the Login button
 struct PersonalLogin: View {
     var body: some View {
         NavigationLink(destination: SignupView()){
@@ -232,6 +247,7 @@ struct PersonalLogin: View {
     }
 }
 
+// "Register" line with the Facebook, Google and email buttons
 struct SignupBar: View {
     var body: some View {
         HStack {
@@ -246,6 +262,7 @@ struct SignupBar: View {
     }
 }
 
+// Login page with the Facebook, Google and email logins
 struct LoginView: View {
     var socialMediaAuth: SocialMediaAuth = SocialMediaAuth()
     var loginViewModel: LoginViewModel = LoginViewModel()
@@ -255,6 +272,7 @@ struct LoginView: View {
     @Environment(\.managedObjectContext) var moc
     @EnvironmentObject var messages: Messages
     @EnvironmentObject var userInformation: UserInformation
+    // Not used in the page
     @State var TextForMultiLine: String =
         """
         """
@@ -265,6 +283,7 @@ struct LoginView: View {
     @State var isShowingChatView = false
     
     
+    // Same request as personalLogin in LoginController.swift. The button below calls that one, so this function is not used
     func login (email: String, password: String) -> String {
         let semaphore = DispatchSemaphore (value: 0)
         var loginStatus: String = ""
@@ -278,11 +297,13 @@ struct LoginView: View {
         request.httpMethod = "POST"
         request.httpBody = postData
 
+        // The server answers {"user_id": "..."} when the login is good
         struct responseStruct: Decodable {
             var user_id: String
         }
 
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
+            // Without a network signal() is never called and the wait never ends
             guard let data = data else {
                 print(String(describing: error))
                 loginStatus = ""
@@ -309,10 +330,12 @@ struct LoginView: View {
         return loginStatus
     }
     
+    // Email login form, with the social buttons under it
     var body: some View {
         NavigationView {
             VStack {
                 LargeLogo()
+                // Red error text, only used for a wrong email or password
                 Text(loginError)
                     .foregroundColor(Color(UIColor.systemRed))
                     .font(.custom(fontStyle, size: 18))
@@ -323,11 +346,13 @@ struct LoginView: View {
                     .padding(EdgeInsets(top: 0, leading: 32, bottom: 16, trailing: 0))
                     .autocapitalization(.none)
                 Button(action: {
+                    // Blocks the screen while /login is answering
                     let loginStatus: String = BytePalAuth().personalLogin(email: self.email, password: self.password)
                     if loginStatus == "Wrong email or password" {
                         self.loginError = "Wrong email or password"
                     }else {
                         self.userInformation.user_id = loginStatus
+                        // Nothing was added to Core Data here, so an email user has to login again at the next launch
                         try? self.moc.save()
                         self.isShowingChatView = true
                     }
@@ -363,6 +388,7 @@ struct LoginView: View {
     }
 }
 
+// Preview for Xcode only
 struct LoginView_Previews: PreviewProvider {
     static var previews: some View {
         LoginView()
