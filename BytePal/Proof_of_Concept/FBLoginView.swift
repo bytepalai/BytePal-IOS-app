@@ -6,14 +6,17 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Test page for the first version of the Facebook login. Not in the Xcode target.
 import SwiftUI
 import FBSDKLoginKit
 
+// Page with a Facebook login button and a Logout button
 struct FBLoginView: View {
     @EnvironmentObject var userInfo: UserInformation
     @State private var isShowingChatView = false
     var socialMediaAuth: SocialMediaAuth = SocialMediaAuth()
 
+    // Logs in on Facebook then asks the BytePal server for the user_id
     func loginFB() {
         var id: String = ""
         var email: String = ""
@@ -28,6 +31,7 @@ struct FBLoginView: View {
             // Handeler FB Login
             
             // Set ID
+            // Crashes when the user cancels or when there is an error
             id = result!.token!.userID
             
             // Get user profile infromation
@@ -39,6 +43,7 @@ struct FBLoginView: View {
                 version: nil,
                 httpMethod: .get
             )
+            // Asking Facebook for the email and the name
             request.start(completionHandler: {connection, result, error in  // Send FBGraphAPI Request
                 
                 // Handeler for request
@@ -65,6 +70,7 @@ struct FBLoginView: View {
                 }
             })
             
+            // Runs before the answer of Facebook, so the email and the names are always empty here
             userID = BytePalAuth().facebookLogin(id: id, email: email, first_name: firstName, last_name: lastName)
             
             if userID != "" {
@@ -74,6 +80,7 @@ struct FBLoginView: View {
         }
     }
     
+    // Logging out of Facebook on this phone
     func logoutFB() {
         socialMediaAuth.fbLogout()
     }
@@ -102,6 +109,7 @@ struct FBLoginView: View {
             }.padding()
         }
             .padding(.all, 32)
+            // Going to the chat when a Facebook session already exists
             .onAppear(perform: {
                 if let token = AccessToken.current,
                     !token.isExpired {
@@ -112,6 +120,7 @@ struct FBLoginView: View {
 }
 
 
+// Preview for Xcode only
 struct FBLoginView_Previews: PreviewProvider {
     static var previews: some View {
         FBLoginView()
