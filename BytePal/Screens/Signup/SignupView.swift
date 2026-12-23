@@ -6,10 +6,14 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Signup page with email, first name, last name and password. Calls /register then /create_agent.
+// Opened by the envelope button in LoginView.swift.
 import SwiftUI
 import CoreData
 
+// Signup page
 struct SignupView: View {
+    // container is never set and never used
     var container: NSPersistentContainer!
     @FetchRequest(entity: User.entity(), sortDescriptors: []) var UserInformationCoreData: FetchedResults<User>
     @Environment(\.managedObjectContext) var moc
@@ -20,9 +24,12 @@ struct SignupView: View {
     @State var firstName: String = ""
     @State var lastName: String = ""
     @State var password: String = ""
+    // Error text, it is set but this page does not display it
     @State var signupError: String = ""
     @State var isShowingChatView: Bool = false
     
+    // Creating the chatbot agent of the new user_id on /create_agent, then opening the chat.
+    // Runs on a background thread, called by signup below
     func createAgent(id: String) {
             var err: Int = 0
             let semaphore = DispatchSemaphore (value: 0)
@@ -38,12 +45,14 @@ struct SignupView: View {
             request.httpMethod = "POST"
             request.httpBody = postData
             
+            // Not used, the answer is read as plain text
             struct createAgentStruct: Decodable {
                 var user_id: String
             }
 
             // promise han dler (completion handler in Apple Dev Doc)
             let task = URLSession.shared.dataTask(with: request) { data, response, error in
+                // No network: signal() is missing so this thread waits forever
                 guard let data = data else {
                     print(String(describing: error))
                     return
@@ -51,6 +60,7 @@ struct SignupView: View {
                 do {
                     // Parse response
                     let dataResponse: String = String(data: data, encoding: .utf8)!
+                    // The server answers this exact text for a new agent
                     if dataResponse != "New Agent created" {
                         err = 1
                     }
@@ -60,6 +70,7 @@ struct SignupView: View {
             task.resume()
             semaphore.wait()
         
+            // Opening the chat only for a new agent. Otherwise the user stays on this page without any message
             if err == 0 {
                 self.isShowingChatView = true
             } else {
@@ -67,8 +78,11 @@ struct SignupView: View {
             }
     }
     
+    // Creating the account on /register, then saving the user in Core Data and in RAM.
+    // Blocks the main thread until the server answers
     func signup () {
             let semaphore = DispatchSemaphore (value: 0)
+            // Writing the JSON by hand. A quote in the password or in a name breaks it
             let parameters = """
             {
                 \"email\": \"\(self.email)\",
@@ -83,16 +97,19 @@ struct SignupView: View {
             request.addValue("application/json", forHTTPHeaderField: "Content-Type")
             request.httpMethod = "POST"
             request.httpBody = postData
+            // The server answers {"user_id": "..."} for a new account
             struct responseStruct: Decodable {
                 var user_id: String
             }
         
             let task = URLSession.shared.dataTask(with: request) { data, response, error in
+                // No network: signal() is missing here, so the app is frozen on the wait below
                 guard let data = data else {
                     print(String(describing: error))
                     return
                 }
                 do {
+                    // The server sends this plain text when the email is already used
                     if String(data: data, encoding: .utf8)! == "User Email already Exist" {
                         self.signupError = "User is already signed up"
                     } else {
@@ -100,6 +117,7 @@ struct SignupView: View {
                         let reponseObject = try JSONDecoder().decode(responseStruct.self, from: data)
                         let userID: String = reponseObject.user_id
                         
+                        // This runs on the thread of URLSession, although moc belongs to the main thread
                         // Write user information to cache
                         let userInformationCoreDataWrite: User = User(context: self.moc)
                         userInformationCoreDataWrite.id = userID
@@ -107,12 +125,14 @@ struct SignupView: View {
                         userInformationCoreDataWrite.firstName = self.firstName
                         userInformationCoreDataWrite.lastName = self.lastName
 
+                        // Saving in the background
                         DispatchQueue.global(qos: .background).async {
                             try? self.moc.save()
                         }
                         
                         // Write user information to RAM
                         
+                        // Views are watching userInformation so change it on the main thread
                         DispatchQueue.main.async {
                             self.userInformation.id = userID
                             self.userInformation.email = self.email
@@ -120,6 +140,7 @@ struct SignupView: View {
                             self.userInformation.lastName = self.lastName
                         }
                         
+                        // createAgent also blocks, so run it outside of the main thread
                         DispatchQueue.global(qos: .userInitiated).async {
                             self.createAgent(id: userID)
                         }
@@ -129,6 +150,7 @@ struct SignupView: View {
                 }
                 semaphore.signal()
             }
+            // Sending the request and blocking until the answer
             task.resume()
             semaphore.wait()
         }

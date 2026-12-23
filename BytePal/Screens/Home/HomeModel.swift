@@ -6,11 +6,13 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Sizes and card types of the home screen. Used by HomeView.swift.
 import Foundation
 
 let titleLogoSize: Int = 60
 let titleTextSize: Int = 28
     
+// Last messages, not used. The Messages object in MessageHistory.swift has them
 var lastMessages: [String: String] = [
     "lastUserMessage": "",
     "lastChatbotMessage": ""

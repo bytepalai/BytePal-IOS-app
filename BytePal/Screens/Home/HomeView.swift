@@ -6,6 +6,8 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Home screen with the logo, the messages left and the last messages. Opened from the navigation bar.
+// The number comes from /messages_left and the messages from the shared list.
 import SwiftUI
 
 //struct HomeViewNewsFeed: View {
@@ -41,12 +43,14 @@ import SwiftUI
 //    }
 //}
 
+// Home page
 struct HomeView: View {
     var number: NumberController = NumberController()
     @EnvironmentObject var messages: Messages
     @EnvironmentObject var userInformation: UserInformation
     
     //  Attributes Cards
+    // Texts of the cards, filled by updateHomeViewCards when the page appears
     @State var homeViewCardAttributes: [String: [String: String]] = [
         "typing":
                 [
@@ -77,10 +81,12 @@ struct HomeView: View {
 //        self.messages.lastMessages[1] = self.messages.list[numberMessages-1]
 //    }
     
+    // Filling the texts of the cards with the messages left and the last two messages. Called each time the page appears
     func updateHomeViewCards(attributes: [String: [String: String]]) -> [String: [String: String]] {
         var mutatedAttributes = attributes
         
         if self.messages.list.count != 0 {
+            // Index 0 is the newest message. Crashes when there is only one message in the list
             let lastUserMessageIndex: Int = 1
             let lastChatbotMessageIndex: Int = 0
             let messagesLeft: String = self.messages.getMessagesLeft(userID: self.userInformation.id)
@@ -137,6 +143,7 @@ struct HomeView: View {
     }
 }
 
+// Preview for Xcode only
 struct Home_Previews: PreviewProvider {
     static var previews: some View {
         HomeView()

@@ -6,20 +6,26 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Settings screen: email of the user, terms, privacy policy and logout. Opened from the navigation bar.
 import SwiftUI
 import CoreData
 
+// Settings page
 struct AccountSettingsView: View {
     var socialMediaAuth: SocialMediaAuth = SocialMediaAuth()
+    // container is never set and never used
     var container: NSPersistentContainer!
     @FetchRequest(entity: User.entity(), sortDescriptors: []) var UserInformationCoreDataRead: FetchedResults<User>
     @Environment(\.managedObjectContext) var moc
     @EnvironmentObject var userInformation: UserInformation
     @EnvironmentObject var messages: Messages
     @EnvironmentObject var googleDelegate: GoogleDelegate
+    // The name is misleading, true sends the user to LoginView and not to the chat
     @State var isShowingChatView: Bool = false
     var email: String = ""
     
+    // Logging out of Facebook or Google, deleting the User rows and going back to the login.
+    // The saved messages and userInformation are not cleared, so the next user sees this chat
     func logout() {
         // Clear User ID on Logout
         socialMediaAuth.logout()
@@ -99,6 +105,7 @@ struct AccountSettingsView: View {
     }
 }
 
+// Texts of the settings page
 struct SettingsText {
     var text: String
     var body: some View {
@@ -110,6 +117,7 @@ struct SettingsText {
     }
 }
 
+// Preview for Xcode only
 struct AccountSettingsView_Previews: PreviewProvider {
     static var previews: some View {
         AccountSettingsView()

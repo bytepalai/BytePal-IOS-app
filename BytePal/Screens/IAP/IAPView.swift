@@ -7,11 +7,14 @@
 //
 
 
+// Page before the purchase page. Opened by the messages left card in Card.swift.
+// The button opens the real purchase page PurchaseView.swift.
 import Foundation
 import SwiftUI
 import Combine
 import StoreKit
 
+// Subscription page
 struct IAPView : View {
 
     @ObservedObject var productsStore : ProductsStore

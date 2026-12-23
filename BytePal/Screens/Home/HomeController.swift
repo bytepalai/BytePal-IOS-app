@@ -6,14 +6,18 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Helpers of the home screen.
 import Foundation
 import SwiftUI
 
+// The functions of the screen
 extension HomeView {
     
 }
 
+// Not used by the screen
 class HomeController {
+    // Text of a card for the given type, an unknown type gives an error text
     func textHomeViewCard(type: String, message: String) -> String {
 //        let number: NumberController = NumberController()
         
