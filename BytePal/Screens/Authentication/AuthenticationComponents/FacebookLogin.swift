@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Facebook button of the login page with all its login steps. Used by SignupBar.swift.
 import Foundation
 import SwiftUI
 import CoreData
@@ -65,6 +66,8 @@ struct FacebookLoginButton: View {
         }
     }
 
+    // Opens the Facebook page, reads the email and the name, then gets the user_id at /facebook.
+    // completion receives the user_id
     func loginFB(completion: @escaping(String) -> Void) {
         var email: String = ""
         var firstName: String = ""
@@ -76,6 +79,7 @@ struct FacebookLoginButton: View {
         fbLoginManager.logIn(permissions: ["email"], from: UIApplication.shared.windows.last?.rootViewController) { (result, error) -> Void in
 
             // Handeler FB Login
+            // Crashes when Facebook answers with an error, for example without a network
             if let fbAccessToken = result!.token {
                 let id: String = fbAccessToken.userID
                 // Get user profile infromation
@@ -145,6 +149,7 @@ struct FacebookLoginButton: View {
         }
     }
 
+    // Creates the chatbot of this user at /create_agent. Nothing to do when it already exists
     func createAgent(id: String) {
         var err: Int = 0
         let semaphore = DispatchSemaphore (value: 0)
@@ -160,12 +165,14 @@ struct FacebookLoginButton: View {
         request.httpMethod = "POST"
         request.httpBody = postData
 
+        // Not used, the answer is read as plain text
         struct createAgentStruct: Decodable {
             var user_id: String
         }
 
         //      promise handler (completion handler in Apple Dev Doc)
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
+            // No network: signal() is missing so the wait below never ends and the app freezes
             guard let data = data else {
                 print(String(describing: error))
                 return
@@ -191,6 +198,7 @@ struct FacebookLoginButton: View {
         }
     }
 
+    // Replacing the messages on this phone by the ones of /history
     func updateMessageHistoryServer(userID: String) {
         var messageHistoryData: [[String: String]] = [[String: String]]()
 
@@ -211,6 +219,7 @@ struct FacebookLoginButton: View {
         }
     }
 
+    // Adding one message to the list, the sender is guessed: one message for the user then one for BytePal
     func loadMessageServer(message: [String: String]) {
         // Load messages into RAM
         self.messages.list.insert(["id": UUID(), "content": message["text"] ?? "Error can't unwrap message text", "isCurrentUser": isCurrentUserLoadServer], at: self.messages.list.startIndex)

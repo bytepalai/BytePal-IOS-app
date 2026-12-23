@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Line of buttons to register or login with another account. Used by LoginView.swift.
 import SwiftUI
 import CoreData
 import GoogleSignIn

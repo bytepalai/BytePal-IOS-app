@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Same line of buttons without the actions, for the Xcode preview.
 import SwiftUI
 
 // SignupBar (height: 40%)
