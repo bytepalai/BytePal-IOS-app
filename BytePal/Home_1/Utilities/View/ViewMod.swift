@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Adds isHidden to every view. The app changes screen with it instead of opening new pages.
 import SwiftUI
 
+// Used by LoginView.swift, SignupView.swift, MessageHistory.swift and the screens inside it
 extension View {
     
     /// Hide or show the view based on a boolean value.
