@@ -6,6 +6,8 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Main part of the chat: list of messages, text field, send button and navigation bar.
+// Sends the text to /interact with MakeRequest, plays the voice and saves both messages in Core Data.
 import Foundation
 import SwiftUI
 import Speech
@@ -14,6 +16,7 @@ import CoreData
 import GoogleSignIn
 import FBSDKLoginKit
 
+// width and height are the size of the screen in points
 struct MessageHistory: View{
     let width: CGFloat?
     let height: CGFloat?
@@ -27,8 +30,10 @@ struct MessageHistory: View{
     @ObservedObject var keyboard = KeyboardResponder()
 //    @ObservedObject var productStore: ProductsStore = ProductsStore()
     @ObservedObject var iapViewModel: IAPViewModel = IAPViewModel()
+    // textFieldString is what the user is typing, messageString is the copy sent to the server
     @State public var textFieldString: String = ""
     @State public var messageString: String = ""
+    // Not used
     @State var TextForMultiLine: String =
         """
         """
@@ -171,6 +176,7 @@ struct MessageHistory: View{
             .isHidden(self.isHiddenChatView, remove: self.isHiddenChatView)
 
         // Home
+        // Home screen, hidden until the user taps the house
         HomeView(
             userID: self.userInformation.id,
             width: self.width,
@@ -184,6 +190,7 @@ struct MessageHistory: View{
             .isHidden(self.isHiddenHomeView, remove: self.isHiddenHomeView)
         
         // IAP
+        // Page of the subscriptions, hidden too
         IAPView(
             rootViewIsActive: self.$rootViewIsActive,
             isHiddenHomeView: self.$isHiddenHomeView,
@@ -196,6 +203,7 @@ struct MessageHistory: View{
 //        IAPViewFunctional()
         
         // Settings
+        // Settings screen, hidden until the user taps the person
         AccountSettingsView(
             width: self.width!,
             height: self.height!,
@@ -207,6 +215,8 @@ struct MessageHistory: View{
             .isHidden(self.isHiddenAccountSettingsView, remove: self.isHiddenAccountSettingsView)
     }
     
+    // Saving the text of the user in Core Data and adding it to the list on the screen.
+    // Runs on a background thread while the text field belongs to the main thread. The text can be cleared before messageString is set, then an empty message is sent
     func sendUserMessage() {
         // Save user information and message to cache
         let messageListCoreData = Message(context: self.moc)
@@ -239,7 +249,10 @@ struct MessageHistory: View{
         
     }
     
+    // Sending the text to the server, then adding the answer to the list and to Core Data
     func sendChatbotMessage(){
+        // This row is created before the answer. When the call fails it stays empty (no id, no content)
+        // and it is saved with the next message. LoginView.swift skips a row without an id
         let messageListCoreData = Message(context: self.moc)
         var message: String = ""
         
@@ -256,6 +269,7 @@ struct MessageHistory: View{
             try? self.moc.save()
             
             DispatchQueue.main.async {
+                // Newest message first
                 self.messages.list.insert(["id": UUID(), "content": message, "isCurrentUser": false], at: self.messages.list.startIndex)
             }
         }

@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Bar with the logo at the top of the chat. Used by ChatView.swift.
 import SwiftUI
 import CoreData
 
@@ -70,6 +71,7 @@ struct UserBar: View {
             )
     }
     
+    // Logs out, clears the messages and the user on this phone, then goes back to the login. No button of this bar calls it, the settings page has its own copy
     func logout() {
         // Clear user information on logout
         socialMediaAuth.logout(personalLoginStatus: self.userInformation.isLoggedIn)

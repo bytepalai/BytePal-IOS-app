@@ -6,10 +6,13 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Chat screen: logo bar at the top, then the messages, the text field and the navigation bar.
+// Opened by LoginView.swift and SignupView.swift after the login.
 import Foundation
 import SwiftUI
 import CoreData
 
+// Logo bar on top of MessageHistory, which also holds the home and settings screens
 struct ChatView: View {
     @Binding var rootViewIsActive: Bool
     @EnvironmentObject var userInformation: UserInformation
