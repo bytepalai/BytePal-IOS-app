@@ -6,8 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Navigation bar at the bottom of the chat, with the home, chat and settings buttons.
+// Used by MessageHistory.swift.
 import SwiftUI
 
+// Old links to the account and contact pages, no screen uses it for now
 struct SettingsNavigation: View {
     var body: some View {
         HStack {
@@ -29,6 +32,7 @@ struct SettingsNavigation: View {
     }
 }
 
+// Bar with the home, chat and settings buttons. Each button opens a new page on top of the current one
 struct NavigationBar: View {
     @EnvironmentObject var userInformation: UserInformation
     
