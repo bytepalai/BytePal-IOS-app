@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Copy of the navigation bar where the buttons do nothing, to preview the pages in Xcode.
 import SwiftUI
 
+// The three icons only: home, chat and settings
 struct NavigationBarOnly: View {
     var width: CGFloat
     var height: CGFloat

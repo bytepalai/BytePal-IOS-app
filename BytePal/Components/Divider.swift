@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Thin line used to separate the parts of a screen.
 import SwiftUI
 
+// length and width are in points. Named DividerCustom because SwiftUI already has a Divider
 struct DividerCustom: View {
     
     // Arguments

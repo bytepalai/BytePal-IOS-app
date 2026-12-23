@@ -6,8 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Bar with the home, chat and settings buttons at the bottom of the screen.
+// Used by MessageHistory.swift, HomeView.swift and AccountSettingsView.swift.
 import SwiftUI
 
+// The three screens are always in the same page, each button shows one and hides the two others
 struct NavigationBar: View {
     
     // Arguments
