@@ -6,6 +6,8 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Main part of the chat: list of messages, text field, send button and navigation bar.
+// Sends the text to /interact with MakeRequest, plays the voice and saves both messages in Core Data.
 import Foundation
 import SwiftUI
 import Speech
@@ -21,26 +23,34 @@ class UserInformation: ObservableObject {
 }
 
 
+// Chat view placed in ChatView.swift
 struct MessageHistory: View{
+    // container is never set and never used
     var container: NSPersistentContainer!
     @FetchRequest(entity: Message.entity(), sortDescriptors: []) var MessagesCoreData: FetchedResults<Message>
     @FetchRequest(entity: User.entity(), sortDescriptors: []) var UserInformationCoreData: FetchedResults<User>
     @Environment(\.managedObjectContext) var moc
     @EnvironmentObject var messages: Messages
     @EnvironmentObject var userInformation: UserInformation
+    // Gives the height of the keyboard so the text field can move up
     @ObservedObject private var keyboard = KeyboardResponder()
+    // textFieldString is what the user is typing, messageString is the copy sent to the server
     @State public var textFieldString: String = ""
     @State public var messageString: String = ""
+    // Not used
     @State var TextForMultiLine: String =
         """
         """
     @State var keyboardIsUp: Bool = false
     
+    // Removing the lines between the messages. This changes every UITableView of the app
     init() {
         UITableView.appearance().tableFooterView = UIView()
         UITableView.appearance().separatorStyle = .none
     }
     
+    // Saving the message of the user in Core Data, adding it to the list and clearing the text field.
+    // Called from a background thread, although moc and the @State values belong to the main thread
     func sendUserMessage() {
 //      Save user message to cache
         let messageListCoreData = Message(context: self.moc)
@@ -55,11 +65,13 @@ struct MessageHistory: View{
         }
         
 //      Clear message box
+        // Keeping a copy for sendChatbotMessage
         self.messageString = self.textFieldString
         print(self.messageString)
         self.textFieldString = ""
     }
     
+    // Sending the text to the server, then adding the answer to the list and to Core Data
     func sendChatbotMessage(){
         let messageListCoreData = Message(context: self.moc)
         //let message: String = sendMessage(message: self.messageString) // Interact with API
@@ -69,6 +81,7 @@ struct MessageHistory: View{
             MakeRequest.sendMessage(message: self.messageString, userID:self.userInformation.user_id){
                 response1, response2 in
                 message = response1
+                // Playing the voice of the answer
                 Sounds.playSounds(soundfile: response2)
                
                 //Save bot message to cache
@@ -86,6 +99,7 @@ struct MessageHistory: View{
     }
     
     
+    // Messages on top, then the text field and the send button, then the navigation bar
     var body: some View {
         GeometryReader { geometry in
             VStack{
@@ -98,6 +112,7 @@ struct MessageHistory: View{
                 }
                     .rotationEffect(.radians(.pi))
 //                    .scaleEffect(x: -1, y: 1, anchor: .center)
+                    // 510 points high on every phone
                     .frame(width: geometry.size.width, height: 510, alignment: .bottom)
                 
 //              Message Bar
@@ -118,6 +133,7 @@ struct MessageHistory: View{
                     }
 //                  Send message button
                     Button(action: {
+                        // Not sending when there are only spaces
                         if !(self.textFieldString.trimmingCharacters(in: .whitespaces).isEmpty) {
                             DispatchQueue.global(qos: .userInitiated).async {   // executing functions in here sends user message first
                                 self.sendUserMessage()

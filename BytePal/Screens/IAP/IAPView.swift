@@ -7,11 +7,14 @@
 //
 
 
+// Page before the purchase page. No screen opens it on this branch.
+// The button opens the real purchase page PurchaseView.swift.
 import Foundation
 import SwiftUI
 import Combine
 import StoreKit
 
+// Subscription page
 struct IAPView : View {
 
     @ObservedObject var productsStore : ProductsStore

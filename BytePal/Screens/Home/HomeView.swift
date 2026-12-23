@@ -6,8 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Home screen with the logo, the messages left and the last messages. Opened from the navigation bar.
+// The numbers and messages displayed are fixed texts for now.
 import SwiftUI
 
+// Cards with fixed texts, nothing is asked to the server on this branch
 struct HomeView: View {
     var body: some View {
         VStack{
@@ -32,6 +35,7 @@ struct HomeView: View {
     }
 }
 
+// Preview for Xcode only
 struct Home_Previews: PreviewProvider {
     static var previews: some View {
         HomeView()

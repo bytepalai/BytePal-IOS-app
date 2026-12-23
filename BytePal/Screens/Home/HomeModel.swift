@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Sizes and card types of the old home screen. Nothing uses them in the current HomeView.
 import Foundation
 
 let titleLogoSize: Int = 60

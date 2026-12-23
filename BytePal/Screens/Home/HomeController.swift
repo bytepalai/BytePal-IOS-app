@@ -6,4 +6,5 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Helpers of the home screen.
 import Foundation
