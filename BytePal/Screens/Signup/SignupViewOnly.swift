@@ -1,6 +1,8 @@
+// Copy of the signup page to preview it in Xcode, the button only prints.
 import SwiftUI
 import CoreData
 
+// Same layout as SignupView.swift, change both when the layout changes
 struct SignupViewOnly: View {
     var container: NSPersistentContainer!
     private let cornerRadious: CGFloat = 8
