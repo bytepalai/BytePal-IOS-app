@@ -5,9 +5,13 @@
 //  Created by Heshan Yodagama on 10/12/20.
 //
 
+// Text field with a title above it, and the white background shared by the form fields.
+// No screen uses the text field for now.
+// The Xcode project looks for this file outside of the repo (BytePal_Fiver_UI), so this copy is not compiled.
 import SwiftUI
 
 
+// text is the value typed by the user, shared with the parent view
 struct BytePalTextFieldView: View {
     
     var title: String
@@ -29,12 +33,14 @@ struct BytePalTextFieldView: View {
         .frame(height: viewHeight, alignment: .center)
     }
     
+    // Size in points
     //MARK: constant
     let cornerRadius: CGFloat = 15.0
     let viewHeight: CGFloat = 75
 }
 
 
+// Preview for Xcode only
 struct BytePalTextFieldView_Previews: PreviewProvider {
     @State static var text = ""
     
@@ -44,6 +50,7 @@ struct BytePalTextFieldView_Previews: PreviewProvider {
     }
 }
 
+// White transparent rectangle behind each field
 struct TransparentRoundedBackgroundView: View {
     var cornerRadius: CGFloat
     var body: some View {

@@ -6,13 +6,17 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Navigation bar at the bottom of the chat, with the home, chat and settings buttons.
+// Used by MessageHistory.swift, HomeView.swift and AccountSettingsView.swift.
 import SwiftUI
 
+// Bar with the home, chat and settings buttons. Each button shows one screen and hides the two others
 struct NavigationBar: View {
     var width: CGFloat
     var height: CGFloat
     var color: Color
     @Binding var rootViewIsActive: Bool
+    // Needed to pass the shared objects to the next page
     @Environment(\.managedObjectContext) var moc
     @EnvironmentObject var messages: Messages
     @EnvironmentObject var userInformation: UserInformation

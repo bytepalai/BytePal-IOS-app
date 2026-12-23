@@ -6,8 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Old card of the home screen with a picture, a text and a button, plus the line used on the login screen.
+// Only the commented HomeView still uses ButtonCard.
 import SwiftUI
 
+// type decides where the button goes, the other values are the texts and the picture
 struct ButtonCard: View {
     var type: String
     var title: String
@@ -23,6 +26,7 @@ struct ButtonCard: View {
     @State var isShowingChatView: Bool = false
     
     var body: some View {
+        // White card of 300 x 160 points
         ZStack {
             Rectangle()
                 .fill(Color(UIColor.white))
@@ -62,6 +66,7 @@ struct ButtonCard: View {
         .padding(16)
     }
     
+    // Shows the page of the card. "typing" is the purchase page, the two others are the chat
     func updateView(type: String) {
         switch type {
             case "typing":
@@ -75,6 +80,7 @@ struct ButtonCard: View {
     
 }
 
+// Preview for Xcode only
 struct Card_Previews: PreviewProvider {
     static var previews: some View {
         /*@START_MENU_TOKEN@*/Text("Hello, World!")/*@END_MENU_TOKEN@*/

@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Logo and name of the app at the top of the login page. Used by LoginView.swift.
 import SwiftUI
 
 // LargeLogo (height: 41%)
