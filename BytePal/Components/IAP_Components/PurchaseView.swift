@@ -6,17 +6,23 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Page with the three subscriptions to buy, the restore button and the terms.
+// Opened by IAPView.swift, which no screen opens on this branch.
 import Foundation
 import SwiftUI
 import StoreKit
 import Combine
 
+// Purchase page
 struct PurchaseView : View {
     
+    // True during a purchase, the page is disabled so the user cannot tap two times
     @State private var isDisabled : Bool = false
     
+    // Needed to close this page
     @Environment(\.presentationMode) var presentationMode
     
+    // Closing the page
     private func dismiss() {
         self.presentationMode.wrappedValue.dismiss()
     }
@@ -59,12 +65,14 @@ struct PurchaseView : View {
 
     // MARK:- View creations
     
+    // One button per App Store product, disabled when the subscription is already active
     func purchaseButtons() -> some View {
         // remake to ScrollView if has more than 2 products because they won't fit on screen.
         VStack {
             ForEach(ProductsStore.shared.products, id: \.self) { prod in
                
                 VStack{
+                // Runs when the user taps on the card
                 PurchaseButton(block: {
                     self.purchaseProduct(skproduct:prod)
                     //Spacer()
@@ -73,6 +81,7 @@ struct PurchaseView : View {
                     Spacer()
                 }
                 
+                // Old version with one button written for each product
                 /*PurchaseButton(block: {
                     self.purchaseProduct(skproduct:ProductsStore.shared.products[0])
                     //Spacer()
@@ -97,6 +106,7 @@ struct PurchaseView : View {
         }
     }
     
+    // Terms, restore and privacy buttons
     func helperButtons() -> some View{
         HStack {
             Button(action: { 
@@ -117,6 +127,7 @@ struct PurchaseView : View {
             }.padding()
     }
     
+    // Text of another product, not displayed
     func aboutText() -> some View {
         Text("""
                 • Unlimited searches
@@ -125,6 +136,7 @@ struct PurchaseView : View {
                 """).font(.subheadline).lineLimit(nil)
     }
     
+    // The subscription terms Apple asks to show, text is in Constants.swift
     func termsText() -> some View{
         // Set height to 600 because SwiftUI has bug that multiline text is getting cut even if linelimit is nil.
         VStack {
@@ -133,6 +145,7 @@ struct PurchaseView : View {
             }.frame(height: 350)                                        
     }
     
+    // Button to leave without buying
     func dismissButton() -> some View {
         Button(action: { 
             self.dismiss()
@@ -143,6 +156,7 @@ struct PurchaseView : View {
     
     //MARK:- Actions
     
+    // Restoring the purchases, closes the page when it worked. An error is not shown to the user
     func restorePurchases(){
         
         IAPManager.shared.restorePurchases(success: { 
@@ -157,14 +171,17 @@ struct PurchaseView : View {
         }
     }
     
+    // Not done yet, the button does nothing
     func termsTapped(){
         
     }
     
+    // Not done yet, the button does nothing
     func privacyTapped(){
         
     }
     
+    // Buying skproduct. The page is disabled until IAPManager calls success or failure
     func purchaseProduct(skproduct : SKProduct){
         print("did tap purchase product: \(skproduct.productIdentifier)")
         isDisabled = true
