@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Purchase page of this branch. Opened by the messages left card in Card.swift.
 import SwiftUI
 
+// Get loads the products, tapping a line buys it, Restore gets the old purchases back
 struct IAPView: View {
 //    @Binding var purchased:Bool
     @ObservedObject var products = productsDB.shared
