@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Empty page with the word Email, not used.
 import SwiftUI
 
+// Placeholder view
 struct EmailView: View {
     var body: some View {
         Text("Email")
@@ -15,6 +17,7 @@ struct EmailView: View {
     }
 }
 
+// Preview for Xcode only
 struct EmailView_Previews: PreviewProvider {
     static var previews: some View {
         EmailView()
