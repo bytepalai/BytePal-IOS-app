@@ -6,12 +6,15 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Same test as NavigationLinkPopToRoot.swift with an environment object instead of a binding. Not used by the app.
 import SwiftUI
 
+// Name of the page displayed, nil for the first one
 class NavLinkPopToRoot: ObservableObject {
     @Published var selectedView: String?
 }
 
+// First page
 struct NavigationLinkPopToRootEnvObj: View {
     @EnvironmentObject var navLinkPopToRoot: NavLinkPopToRoot
 
@@ -35,6 +38,7 @@ struct NavigationLinkPopToRootEnvObj: View {
     }
 }
 
+// Second page, can open the third one or go back
 struct ContentView2a: View {
     @EnvironmentObject var navLinkPopToRoot: NavLinkPopToRoot
 
@@ -61,6 +65,7 @@ struct ContentView2a: View {
     }
 }
 
+// Third page, setting selectedView to nil goes back to the first one
 struct ContentView3a: View {
     @EnvironmentObject var navLinkPopToRoot: NavLinkPopToRoot
 

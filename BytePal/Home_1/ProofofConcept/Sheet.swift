@@ -6,9 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Test of a page opened as a sheet, not used by the app.
 import SwiftUI
 import SafariServices
 
+// The button opens the terms in WebView.swift
 struct SheetView: View {
     @State var isShowingDetail: Bool = false
     var body: some View {
