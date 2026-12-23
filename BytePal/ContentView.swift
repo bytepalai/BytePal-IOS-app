@@ -10,11 +10,24 @@ import SwiftUI
 import Foundation
 
 struct ContentView: View {
+    @EnvironmentObject var userInformation: UserInformation
+    
     var body: some View {
          //BytepalWav()
          //TestWav()
         
-        LoginView()
+        // The chat replaces the login page. When it was opened on top of it, each new message closed it after a signup
+        if userInformation.isShowingChatView {
+            NavigationView {
+                if userInformation.isShowingHomeView {
+                    HomeView()
+                } else {
+                    ChatView()
+                }
+            }
+        } else {
+            LoginView()
+        }
         
 //        IAPView(productsStore: ProductsStore.shared)
         

@@ -9,6 +9,7 @@
 import UIKit
 import SwiftUI
 import GoogleSignIn
+import FBSDKCoreKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -19,7 +20,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
         
-        ProductsStore.shared.initializeProducts()
+        if !isTesting { ProductsStore.shared.initializeProducts() }
 
         // Get the managed object context from the shared persistent container.
         let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
@@ -42,11 +43,16 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             window.overrideUserInterfaceStyle = .light
             window.rootViewController = UIHostingController(rootView: contentView)
             
-            // Set presentingViewControll to rootViewController
-            GIDSignIn.sharedInstance().presentingViewController = window.rootViewController
-            
             self.window = window
             window.makeKeyAndVisible()
+        }
+    }
+
+    // The Google and Facebook apps come back here after a login
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        guard let url = URLContexts.first?.url else { return }
+        if !GIDSignIn.sharedInstance.handle(url) {
+            _ = ApplicationDelegate.shared.application(UIApplication.shared, open: url, sourceApplication: nil, annotation: nil)
         }
     }
 
