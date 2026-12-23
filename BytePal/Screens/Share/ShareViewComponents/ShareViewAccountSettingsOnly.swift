@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Copy of the top of the settings page for the Xcode preview.
 import SwiftUI
 
+// Green background behind ShareViewOnly
 struct ShareViewAccountSettingsOnly: View {
     
     // Arguments

@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Addresses of the legal pages opened by AccountSettingsView.swift.
 import Foundation
 import SwiftUI
 

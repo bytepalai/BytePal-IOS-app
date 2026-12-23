@@ -6,9 +6,12 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Signup page with email, first name, last name and password. Calls /register then /create_agent.
+// Opened by the envelope button in LoginView.swift.
 import SwiftUI
 import CoreData
 
+// Page with the four text fields and the Signup button
 struct SignupView: View {
     
     // Arguments
@@ -55,6 +58,7 @@ struct SignupView: View {
     
     //// Control which view is being shown
     @State var isShowingSignupError: Bool = false
+    // Error text, it is set but this page does not display it
     @State var signupError: String = ""
     @State var isShowingChatView: Bool = false
     
@@ -217,11 +221,13 @@ struct SignupView: View {
         request.httpMethod = "POST"
         request.httpBody = postData
     
+        // The server answers {"user_id": "..."} for a new account
         struct responseStruct: Decodable {
             var user_id: String
         }
 
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
+            // No network: signal() is missing so the wait below never ends and the app freezes
             guard let data = data else {
                 print(String(describing: error))
                 return
@@ -310,12 +316,14 @@ struct SignupView: View {
         request.httpMethod = "POST"
         request.httpBody = postData
 
+        // Not used, the answer is read as plain text
         struct createAgentStruct: Decodable {
             var user_id: String
         }
 
         // promise han dler (completion handler in Apple Dev Doc)
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
+            // No network: signal() is missing so the wait below never ends and the app freezes
             guard let data = data else {
                 print(String(describing: error))
                 return

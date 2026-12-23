@@ -6,9 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Picture and share button that open the IOS share page. Used by ShareViewAccountSettings.swift.
 import SwiftUI
 
 // View that contains the logic for displaying the system share sheet view
+// Share icon
 struct ShareView: View {
     
     // Arguments
@@ -48,6 +50,7 @@ struct ShareView: View {
         
     }
     
+    // Shares the address of the BytePal site
     func shareButton(){
         
         // Set the URL to be shared
@@ -58,6 +61,7 @@ struct ShareView: View {
         isShareSheetShowing.toggle()
         
         // Animate the share sheet view appearing
+        // On an iPad the share page needs an anchor, without it the app crashes here
         UIApplication.shared.windows.first?.rootViewController?.present(av, animated:true, completion:nil)
         
     }
