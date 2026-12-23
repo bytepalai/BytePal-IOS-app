@@ -10,6 +10,7 @@ import SwiftUI
 import CoreData
 
 
+// Card with one message, green for the user and light green for BytePal
 struct HomeMessageCell: View {
     @Binding var isHiddenLoginView: Bool
     @Binding var isHiddenHomeView: Bool
@@ -21,6 +22,7 @@ struct HomeMessageCell: View {
             switch messageCreator {
             
             case .user:
+                    // User: text on the left, picture on the right, and the card comes from the right side
                     HStack {
                         Spacer(minLength: 40)
                         HStack {
@@ -41,6 +43,7 @@ struct HomeMessageCell: View {
                     .transition(.move(edge: .trailing))
                 
             case .bytePal:
+                // BytePal: picture on the left, and the card comes from the left side
                 HStack {
                     HStack {
                         HomeMessageCellImage(messageCreator: messageCreator)
@@ -63,12 +66,14 @@ struct HomeMessageCell: View {
         .padding()
     }
     
+    // Who wrote the message, with the text attached
     enum messagecreater {
         case user(message: String)
         case bytePal(message: String)
         
         
         
+        // Title of the card
         var title: String {
             switch self {
             case .user:
@@ -78,6 +83,7 @@ struct HomeMessageCell: View {
             }
         }
         
+        // Text of the card
         var message: String {
             switch self {
             case .user(let message):
@@ -88,6 +94,7 @@ struct HomeMessageCell: View {
         }
     }
     
+    // Green for the user, light green for BytePal
     private func getBackgroundColor(accordingTo messageCreator: messagecreater) -> Color {
         switch messageCreator {
         
@@ -101,6 +108,7 @@ struct HomeMessageCell: View {
 }
 
 //MARK: Sub views
+// Title, text and arrow inside the card
 struct MessageBodyTexts: View {
     var messageCreator: HomeMessageCell.messagecreater
     @Binding var isHiddenLoginView: Bool
@@ -141,6 +149,7 @@ struct MessageBodyTexts: View {
     }
     
     //MARK: Constants and methods
+    // Left alignment for both, written as a switch so it can be changed for one of them
     func getAlignment(from messageCreator: HomeMessageCell.messagecreater) -> HorizontalAlignment {
         
         switch messageCreator {
@@ -154,6 +163,7 @@ struct MessageBodyTexts: View {
         }
     }
     
+    // White on the green card, black on the light one
     private func getFontColor(acordingTo messageCreator: HomeMessageCell.messagecreater) -> Color {
         switch messageCreator {
         
@@ -166,6 +176,7 @@ struct MessageBodyTexts: View {
         }
     }
     
+    // Color of the title
     private func getMessageTitleColor(acordingTo messageCreator: HomeMessageCell.messagecreater) -> Color{
         switch messageCreator {
         
@@ -179,6 +190,7 @@ struct MessageBodyTexts: View {
     }
 }
 
+// Picture on the side of the text
 struct HomeMessageCellImage: View {
     var messageCreator: HomeMessageCell.messagecreater
 
@@ -194,6 +206,7 @@ struct HomeMessageCellImage: View {
         
     }
 
+    // Picture of the user or of BytePal
     private func getImage(releventTo messageCreator: HomeMessageCell.messagecreater) -> Image {
         
         switch messageCreator {

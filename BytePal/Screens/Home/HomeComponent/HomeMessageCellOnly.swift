@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Copy of the message card for HomeViewOnly.swift and the Xcode preview.
 import SwiftUI
 
+// Same layout as HomeMessageCell.swift without the shared objects
 struct HomeMessageCellOnly: View {
     var messageCreator: messagecreater
     
@@ -49,6 +51,7 @@ struct HomeMessageCellOnly: View {
         .padding()
     }
     
+    // Who wrote the message, with the text attached
     enum messagecreater {
         case user(message: String)
         case bytePal(message: String)
@@ -74,6 +77,7 @@ struct HomeMessageCellOnly: View {
         }
     }
     
+    // Green for the user, light green for BytePal
     private func getBackgroundColor(accordingTo messageCreator: messagecreater) -> Color {
         switch messageCreator {
         
@@ -139,6 +143,7 @@ struct MessageBodyTextsOnly: View {
         }
     }
     
+    // Colour of the text for each side
     private func getFontColor(acordingTo messageCreator: HomeMessageCellOnly.messagecreater) -> Color {
         switch messageCreator {
         
@@ -151,6 +156,7 @@ struct MessageBodyTextsOnly: View {
         }
     }
     
+    // Colour of the title for each side
     private func getMessageTitleColor(acordingTo messageCreator: HomeMessageCellOnly.messagecreater) -> Color{
         switch messageCreator {
         
@@ -164,6 +170,7 @@ struct MessageBodyTextsOnly: View {
     }
 }
 
+// Round picture of the card
 struct HomeMessageCellImageOnly: View {
     var messageCreator: HomeMessageCellOnly.messagecreater
 
@@ -179,6 +186,7 @@ struct HomeMessageCellImageOnly: View {
         
     }
 
+    // Picture of the user or of BytePal
     private func getImage(releventTo messageCreator: HomeMessageCellOnly.messagecreater) -> Image {
         
         switch messageCreator {
