@@ -1,5 +1,7 @@
+// Copy of the settings with fixed texts, to preview it in Xcode.
 import SwiftUI
 
+// Same layout as AccountSettingsView.swift, the logout button only prints
 struct AccountSettingsViewOnly: View {
     var email: String = ""
     @State var name: String = ""
@@ -63,6 +65,7 @@ struct AccountSettingsViewOnly: View {
     }
 }
 
+// Line with a title and a value under it
 struct TitleWithSubTitleCellOnly: View {
     var title: String
     var subTitle: String
@@ -77,6 +80,7 @@ struct TitleWithSubTitleCellOnly: View {
     }
 }
 
+// Line that opens a web page
 struct TextLinkOnly: View {
     var title: String
     var url: String
@@ -92,7 +96,9 @@ struct TextLinkOnly: View {
     }
 }
 
+// Finds the address of the page
 extension TextLinkOnly {
+    // An unknown name gives the URL "Error" which is not a web page
     func getWebPage(name: String) -> Page{
         var url: String = ""
         

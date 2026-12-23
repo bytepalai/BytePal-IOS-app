@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Top of the settings page with the picture and the share button. Used by AccountSettingsView.swift.
 import SwiftUI
 
+// Green background behind ShareView
 struct ShareViewAccountSettings: View {
     var width: CGFloat?
     @Binding var rootViewIsActive: Bool
