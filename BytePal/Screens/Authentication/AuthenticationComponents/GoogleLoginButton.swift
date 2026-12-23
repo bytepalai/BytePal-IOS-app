@@ -6,6 +6,8 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Google button of the login page. Used by SignupBar.swift.
+// The answer of Google goes to GoogleDelegate in LoginController.swift, this button reads the user_id from there.
 import SwiftUI
 import CoreData
 import GoogleSignIn
@@ -27,6 +29,7 @@ struct GoogleLoginButton: View {
     var body: some View {
         VStack {
             Group {
+                // The two buttons do the same thing. A new button appears after the login, which runs onAppear below
                 if googleDelegate.signedIn {
                     Button(action: {
                         GIDSignIn.sharedInstance().signIn()
@@ -59,6 +62,7 @@ struct GoogleLoginButton: View {
                     }
                 }
             }.onAppear(perform: {
+                // The user is back from the Google page
                 if(GIDSignIn.sharedInstance()?.currentUser != nil){
                                         
                     // Saved userID if it exists
@@ -120,6 +124,7 @@ struct GoogleLoginButton: View {
         }
     }
 
+    // Replacing the messages on this phone by the ones of /history
     func updateMessageHistoryServer(userID: String) {
         var messageHistoryData: [[String: String]] = [[String: String]]()
 
@@ -140,6 +145,7 @@ struct GoogleLoginButton: View {
         }
     }
 
+    // Adding one message to the list, the sender is guessed: one message for the user then one for BytePal
     func loadMessageServer(message: [String: String]) {
         // Load messages into RAM
         self.messages.list.insert(["id": UUID(), "content": message["text"] ?? "Error can't unwrap message text", "isCurrentUser": isCurrentUserLoadServer], at: self.messages.list.startIndex)
