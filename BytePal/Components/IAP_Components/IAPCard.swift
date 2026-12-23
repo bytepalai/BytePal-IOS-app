@@ -6,10 +6,13 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Card with the picture, the number of messages and the price of one subscription.
+// Used by PurchaseButton.swift.
 import SwiftUI
 
 
 
+// price is the localized price, for example "$9.99". It is used to find the other texts in MAPIAP
 struct IAPCard: View {
     
     //var image: String
@@ -26,6 +29,7 @@ struct IAPCard: View {
             .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 0))
             .shadow(color: convertHextoRGB(hexColor: "000000").opacity(0.33), radius: 4, x: 3, y: 3)
         VStack {
+            // Crashes when the price is not one of the three keys of MAPIAP, so for any store outside the US or after a price change
             Image(MAPIAP[price]![0])
                 .renderingMode(.original)
                 .resizable()
@@ -73,6 +77,7 @@ struct IAPCard: View {
     }
 }
 
+// Preview for Xcode only
 struct IAPCard_Previews: PreviewProvider {
     static var previews: some View {
         IAPCard(price:"$9.99")

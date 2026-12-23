@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Purchase page. The whole file is commented on this branch.
 import Foundation
 import SwiftUI
 import StoreKit
