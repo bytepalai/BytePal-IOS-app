@@ -6,10 +6,13 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// First chat page made with UIKit before SwiftUI, posts the text to a test address of webhook.site. Not used.
+// A cookie of webhook.site is written in this file.
 import UIKit
 import FBSDKLoginKit
 import Foundation
 
+// Old chat page
 class ViewController: UIViewController {
 //  Text field variables
     private var message: String = ""
@@ -55,6 +58,7 @@ class ViewController: UIViewController {
     }()
 
 //  Bottom bar for messaging (view container)
+    // Same container style as the top bar
     private let messageBar: UIView = {
         let view = UIView()
         view.backgroundColor = UIColor.systemGray2
@@ -90,6 +94,7 @@ class ViewController: UIViewController {
         return button
     }()
     
+    // Yellow border to see where the scroll view is
     let scrollView: UIScrollView = {
         let v = UIScrollView()
         v.layer.borderWidth = 5
@@ -100,10 +105,12 @@ class ViewController: UIViewController {
     }()
     
 //  send POST request function
+    // Sending the text to webhook.site, then adding it to the list. Called by the send button
     @objc func sendPOST(sender: UIButton!){
         let semaphore = DispatchSemaphore (value: 0)
         let message: String = self.messageField.text!
 
+        // The text is not encoded, so a & in the message cuts it
         let parameters = "message=\(message)"
         let postData =  parameters.data(using: .utf8)
 
@@ -115,6 +122,7 @@ class ViewController: UIViewController {
         request.httpBody = postData
 
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
+          // No network: signal() is missing so the main thread stays blocked
           guard let data = data else {
             print(String(describing: error))
             return
@@ -123,27 +131,33 @@ class ViewController: UIViewController {
           semaphore.signal()
         }
         
+        // Adding the message to the rows of the table
         characters.append(message)
         
         let indexPath = IndexPath(row: characters.count - 1, section: 0)
         
+        // The table has no data source here, so inserting a row can crash
         messages.beginUpdates()
         messages.insertRows(at: [indexPath], with: .automatic)
         messages.endUpdates()
         print(characters)
 
+        // Sending the request and blocking until the answer
         task.resume()
         semaphore.wait()
     }
     
+    // Example rows
     var characters = ["apple", "banana", "canteloup", "durian"]
 
     //  Render Screen and define styling of components
+    // Called one time when the page is loaded
     override func viewDidLoad() {
         super.viewDidLoad()
         setupLayoutManager()
     }
     
+    // Nothing done here, the old tests are commented
     override func viewWillAppear(_ animated: Bool) {
             super.viewWillAppear(animated)
 
@@ -153,6 +167,7 @@ class ViewController: UIViewController {
     //        showOutgoingMessage(color: blue, text: "ALAE")
     }
     
+    // Adding the views on the page and placing them with constraints
     func setupLayoutManager(){
         view.backgroundColor = .white
         
@@ -175,6 +190,7 @@ class ViewController: UIViewController {
 //        scrollView.addSubview(showOutgoingMessage(color: UIColor.systemBlue, text: "Hello"))
 //        scrollView.addSubview(showOutgoingMessage(color: UIColor.systemBlue, text: "Hello"))
         
+        // User bar at the top, 32 points higher than its icon
         NSLayoutConstraint.activate([
             userBar.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor),
             userBar.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor),
@@ -186,6 +202,7 @@ class ViewController: UIViewController {
             userIcon.centerYAnchor.constraint(equalTo: userBar.centerYAnchor)
         ])
         
+        // Messages between the two bars
         NSLayoutConstraint.activate([
             scrollView.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor),
             scrollView.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor),
@@ -194,12 +211,14 @@ class ViewController: UIViewController {
         ])
         
         
+        // Message bar at the bottom, 32 points higher than the button
         NSLayoutConstraint.activate([
             messageBar.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor),
             messageBar.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor),
             messageBar.bottomAnchor.constraint(equalTo: safeArea.bottomAnchor),
             messageBar.heightAnchor.constraint(equalToConstant: sendMessageButton.intrinsicContentSize.height + 32)
         ])
+        // Text field on the left of the button, with 16 points of space
         NSLayoutConstraint.activate([
             messageField.leadingAnchor.constraint(equalTo: messageBar.leadingAnchor, constant: 16),
             messageField.trailingAnchor.constraint(equalTo: sendMessageButton.leadingAnchor, constant: -16),
