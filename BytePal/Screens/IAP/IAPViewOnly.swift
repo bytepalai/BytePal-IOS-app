@@ -8,8 +8,10 @@
 
 
 import Foundation
+// Copy of the subscription page for the Xcode preview.
 import SwiftUI
 
+// Same layout as IAPView.swift, change both when the layout changes
 struct IAPViewOnly: View {
 
 //    @ObservedObject var productsStore : ProductsStore
@@ -54,6 +56,7 @@ struct SubscriptionCellOnly: View {
     }
 }
 
+// Picture behind the page
 struct BackgroundImageViewOnly: View {
     var subscription: IAPViewModel.Subscription
     
@@ -72,6 +75,7 @@ struct BackgroundImageViewOnly: View {
     }
 }
 
+// Title and text above the cards
 struct SubscriptionCellTopViewOnly: View {
     var subscription: IAPViewModel.Subscription
     
@@ -112,6 +116,7 @@ struct SubscriptionCellTopViewOnly: View {
 }
 
 
+// Text of the terms under the cards
 struct TermsOfConditionViewOnly: View {
     var body: some View {
         
@@ -131,6 +136,7 @@ struct TermsOfConditionViewOnly: View {
     }
 }
 
+// Buttons at the top of the page
 struct TopButtonViewsOnly: View {
     var body: some View {
         HStack {

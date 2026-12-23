@@ -1,5 +1,7 @@
+// Copy of the home screen with fixed texts, to preview it in Xcode.
 import SwiftUI
 
+// Same layout as HomeView.swift, change both when the layout changes
 struct HomeViewOnly: View {
     var number: NumberController = NumberController()
     var width: Int = 0
@@ -34,6 +36,7 @@ struct HomeViewOnly: View {
     // Unique Device Identifier by width in points
 }
 
+// Logo and name of the app
 struct CompanyLogoOnly: View {
     var body: some View {
         HStack {
@@ -52,6 +55,7 @@ struct CompanyLogoOnly: View {
         let height: CGFloat = 75
 }
 
+// Messages left with a fixed number
 struct UpgradeButtonOnly: View {
     var messagesLeftAmount: String = "9,350 / 10,000"
     @EnvironmentObject var deviceInfo: DeviceInfo
@@ -92,6 +96,7 @@ struct UpgradeButtonOnly: View {
     }
 }
 
+// The two message cards with fixed texts
 struct MessageCellScrollViewOnly: View {
 
     var body: some View {

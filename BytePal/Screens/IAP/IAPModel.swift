@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// List of the subscriptions shown by IAPView.swift.
 import SwiftUI
 
+// The prices are written here, they do not come from the App Store
 class IAPViewModel: ObservableObject {
     var subscriptions = [
         Subscription(
@@ -31,19 +33,23 @@ class IAPViewModel: ObservableObject {
     ]
     
     
+    // One subscription card
     struct Subscription: Identifiable {
         var id: UUID = UUID()
         var price: Double
         var messageCount: Int
         var imageName: String
         
+        // Text for the number of messages
         var messageCountLabel: String {
             messageCount == -1 ? "Unlimited Messages":"\(messageCount) Messages"
         }
+        // Always in dollars, even for a user in another country
         var pricePerMonthLabel: String {
             "$ \(price) / Month "
         }
         
+        // Picture from the asset catalog
         var image: Image {
             Image(imageName)
         }

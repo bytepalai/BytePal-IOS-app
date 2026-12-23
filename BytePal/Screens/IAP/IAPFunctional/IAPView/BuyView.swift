@@ -6,9 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// List of the products of the first version of the purchases, not used.
 import Foundation
 import SwiftUI
 
+// Tapping a line starts the payment
 struct BuyView: View {
   @Binding var purchased:Bool
   @ObservedObject var products = productsDB.shared
