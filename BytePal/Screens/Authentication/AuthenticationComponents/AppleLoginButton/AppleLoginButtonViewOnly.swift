@@ -6,9 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Apple button without the login, for the Xcode preview.
 import UIKit
 import SwiftUI
 
+// Only the picture of the button
 struct AppleLoginButtonViewOnly: View {
 
     var body: some View {

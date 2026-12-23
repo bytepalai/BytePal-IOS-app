@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Facebook button without the login, for the Xcode preview.
 import SwiftUI
 
 // FacebookLoginButton (height: 7%)

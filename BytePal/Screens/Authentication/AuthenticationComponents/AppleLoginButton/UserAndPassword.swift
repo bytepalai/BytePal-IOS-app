@@ -26,8 +26,10 @@
 /// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 /// THE SOFTWARE.
 
+// Username and password form of the Apple login tutorial, not used and not in the Xcode target.
 import SwiftUI
 
+// The form with its error alert
 struct UserAndPassword: View {
   @State var username: String = ""
   @State var password: String = ""
@@ -57,6 +59,7 @@ struct UserAndPassword: View {
     .padding()
   }
 
+  // Saves the password with SharedWebCredential, a class that does not exist in this repository
   private func signInTapped() {
     let ws = CharacterSet.whitespacesAndNewlines
 

@@ -6,10 +6,12 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Receives the answer of Sign in with Apple and gives it back as an array of texts. Used by AppleLoginButtonView.swift.
 import UIKit
 import AuthenticationServices
 import Contacts
 
+// The arrays given to userData are described in getUserInformationAppleSignIn
 class AppleLoginDelegateBP: NSObject, ObservableObject {
     
     // Arguments
@@ -28,13 +30,16 @@ class AppleLoginDelegateBP: NSObject, ObservableObject {
     @Published var userIdentifier: String = ""
     @Published var signedIn: Bool = false
     
+    // data is called when Apple answered
     init(window: UIWindow?, data: @escaping([String]) -> Void) {
         self.window = window
         self.userData = data
   }
 }
 
+// Answers of Apple
 extension AppleLoginDelegateBP: ASAuthorizationControllerDelegate {
+  // First login: Apple gives the email and the name. Crashes when the given name or the family name is missing
   private func registerNewAccount(credential: ASAuthorizationAppleIDCredential) {
     // 1
     
@@ -90,6 +95,7 @@ extension AppleLoginDelegateBP: ASAuthorizationControllerDelegate {
     
   }
 
+  // Next logins: Apple only gives the identifier
   private func signInWithExistingAccount(credential: ASAuthorizationAppleIDCredential) {
     // You *should* have a fully registered account here.  If you get back an error from your server
     // that the account doesn't exist, you can look in the keychain for the credentials and rerun setup
@@ -108,6 +114,7 @@ extension AppleLoginDelegateBP: ASAuthorizationControllerDelegate {
     self.userData(userDataArray)
   }
 
+  // Password saved in the iCloud Keychain. The username is sent as if it was an Apple identifier and the password is never checked
   private func signInWithUserAndPassword(credential: ASPasswordCredential) {
     // You *should* have a fully registered account here.  If you get back an error from your server
     // that the account doesn't exist, you can look in the keychain for the credentials and rerun setup
@@ -123,6 +130,7 @@ extension AppleLoginDelegateBP: ASAuthorizationControllerDelegate {
     self.userData(userDataArray)
   }
   
+  // Called by Apple when the user accepted
   func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
     switch authorization.credential {
     case let appleIdCredential as ASAuthorizationAppleIDCredential:
@@ -144,6 +152,7 @@ extension AppleLoginDelegateBP: ASAuthorizationControllerDelegate {
     }
   }
   
+  // Called when the user cancelled or on an error, nothing is displayed
   func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
     // Handle error.
   }
@@ -151,7 +160,9 @@ extension AppleLoginDelegateBP: ASAuthorizationControllerDelegate {
     
 }
 
+// Tells Apple where to show its page
 extension AppleLoginDelegateBP: ASAuthorizationControllerPresentationContextProviding {
+  // Crashes when window is nil
   func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
     return self.window
   }

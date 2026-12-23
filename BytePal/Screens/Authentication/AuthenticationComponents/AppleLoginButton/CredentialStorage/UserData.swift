@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// What Apple returns the first time a user signs in. Used by AppleLoginDelegateBP.swift.
 import Foundation
 
 /// Represents the details about the user which were provided during initial registration.
