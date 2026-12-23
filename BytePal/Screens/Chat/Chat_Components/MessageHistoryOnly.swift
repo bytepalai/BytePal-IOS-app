@@ -7,8 +7,10 @@
 //
 
 import Foundation
+// Copy of the chat with 15 fixed messages, to preview it in Xcode without a server.
 import SwiftUI
 
+// Same layout as MessageHistory.swift, change both when the layout changes
 struct MessageHistoryOnly: View {
     var width: CGFloat
     var height: CGFloat
@@ -73,6 +75,7 @@ struct MessageHistoryOnly: View {
     }
 }
 
+// Text field and send button, the button only prints
 struct MessageBarOnly: View {
     var width: CGFloat
     var height: CGFloat

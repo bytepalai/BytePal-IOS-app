@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Gets the old messages (/history) and the number of messages left from the server. Added to the Messages class of MessagesModel.swift.
 import Foundation
 
+// Both functions wait for the answer, so they block the thread that calls them
 extension Messages {
     
     
@@ -37,6 +39,7 @@ extension Messages {
     //      Create POST Request
             let task = URLSession.shared.dataTask(with: request) { data, response, error in
     //          Handle response
+                // No network: signal() is missing so the wait below never ends and the app freezes
                 guard let data = data else {
                     print(String(describing: error))
                     return
@@ -44,6 +47,7 @@ extension Messages {
                 do {
                     let responseJSON = try? JSONSerialization.jsonObject(with: data, options: [])
                     if let responseJSON = responseJSON as? [String: [[String: String]]] {
+                        // The answer is {user_id: [{"text": "..."}]}
                         messagHistoryData = responseJSON[userID]
                     }
                     
@@ -63,12 +67,16 @@ extension Messages {
             semaphore.wait()
             // Return loginStatus
         
+        // The key is Error and not text, so the chat displays its own error message for this row
         return messagHistoryData ?? [["Error" : "Message history was unssucessfuly retrieved"]]
     }
 
     
+    // Asks /messages_left for this user_id and returns the number as text.
+    // Called by UpgradeButton in HomeView.swift when the home screen appears
     func getMessagesLeft(userID: String) -> String {
             var messagesLeftResponse: String?
+            // Used to wait for the answer, so the calling thread is blocked
             let semaphore = DispatchSemaphore (value: 0)
 
     //      Define header of POST Request
@@ -86,6 +94,7 @@ extension Messages {
             request.httpBody = dataPOST
             
     //      Define JSON response format
+            // The server sends the number as a string, not as an int
             struct responseStruct: Decodable {
                 var messages_left: String
             }

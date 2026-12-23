@@ -6,9 +6,12 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Text field and send button of the chat. Used by MessageHistory.swift.
+// Sends the text to /interact with MakeRequest, plays the voice and saves both messages in Core Data.
 import SwiftUI
 import CoreData
 
+// width and height are the size of the screen in points
 struct MessageBarView: View {
     
     // Arguments
@@ -55,9 +58,11 @@ struct MessageBarView: View {
             
             // Send button
             Button(action: {
+                // Not sending a text made only of spaces
                 if !(self.textFieldString.trimmingCharacters(in: .whitespaces).isEmpty) {
                     
                     // Send message
+                    // In the background because the call to the server blocks the thread
                     DispatchQueue.global(qos: .userInitiated).async {
                         self.sendUserMessage()
                         self.sendChatbotMessage()
@@ -82,6 +87,7 @@ struct MessageBarView: View {
         
     }
     
+    // Saving the text of the user in Core Data and adding it to the list on the screen
     func sendUserMessage() {
         // Save user information and message to cache
         let messageListCoreData = Message(context: self.moc)
@@ -92,9 +98,11 @@ struct MessageBarView: View {
         
         if textFieldString != "" {
             // Update message history with user message
+            // This runs later on the main thread. sendChatbotMessage can start before messageString is set and send the previous text
             DispatchQueue.main.async {
                 
                 // Store message in RAM
+                // Newest message first
                 self.messages.list.insert(["id": UUID(), "content": self.textFieldString, "isCurrentUser": true], at: self.messages.list.startIndex)
                 
                 // Store in temporary variable
@@ -108,14 +116,19 @@ struct MessageBarView: View {
 
     }
     
+    // Sending the text to the server, then adding the answer to the list and to Core Data
     func sendChatbotMessage(){
+        // This row is created before the answer. When the call fails it stays empty (no id, no content)
+        // and it is saved with the next message
         let messageListCoreData = Message(context: self.moc)
         var message: String = ""
         
+        // response1 is the text of BytePal, response2 the path of the wav file
         MakeRequest.sendMessage(message: self.messageString, userID: self.userInformation.id){
             response1, response2 in
             
             message = response1
+            // Playing the voice of BytePal
             Sounds.playSounds(soundfile: response2)
             
             //Save bot message to cache

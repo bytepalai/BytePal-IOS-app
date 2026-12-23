@@ -6,10 +6,13 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Chat screen: logo bar at the top, then the messages, the text field and the navigation bar.
+// It is in the same page as LoginView.swift, which shows it after the login.
 import Foundation
 import SwiftUI
 import CoreData
 
+// Logo bar on top of MessageHistory, which also holds the home and settings screens
 struct ChatView: View {
     
     // Arguments
@@ -58,6 +61,7 @@ struct ChatView: View {
             // Hide navigation bar. The title must be initiated for it to totally dissapear
             .navigationBarTitle("")
             .navigationBarHidden(true)
+            // No back button, the user leaves with the logout in the settings
             .navigationBarBackButtonHidden(true)
     }
 

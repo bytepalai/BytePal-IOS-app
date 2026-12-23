@@ -6,6 +6,8 @@
 //  Copyright © 2020 BytePal AI, LLC. All rights reserved.
 //
 
+// Main part of the app after the login: the chat, the home screen and the settings are all here.
+// Only one is displayed at a time, NavigationBar changes the isHidden values. The messages are sent by MessageBarView.swift.
 import Foundation
 import SwiftUI
 import Speech
@@ -14,6 +16,7 @@ import CoreData
 import GoogleSignIn
 import FBSDKLoginKit
 
+// width and height are the size of the screen in points
 struct MessageHistory: View{
     
     // Arguments
@@ -84,6 +87,7 @@ struct MessageHistory: View{
                 
 
             // Home View
+            // Home screen, hidden until the user taps the house
             HomeView(
                 width: self.width,
                 height: self.height,
@@ -96,6 +100,7 @@ struct MessageHistory: View{
                 
             
             // Settings Views
+            // Settings screen, hidden until the user taps the person
             AccountSettingsView(
                 width: self.width,
                 height: self.height,

@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// List of the messages in the chat. Used by MessageHistory.swift.
 import SwiftUI
 
+// Reads messages.list where the newest message is first
 struct MessageScrollView: View {
     
     // Arguments
@@ -66,6 +68,7 @@ struct MessageScrollView: View {
                 UITableView.appearance().separatorStyle = .none
                 
             }
+            // Tapping the messages closes the keyboard
             .onTapGesture(perform: {
                 
                 // Keyboard can be dismissed by tapping scroll view

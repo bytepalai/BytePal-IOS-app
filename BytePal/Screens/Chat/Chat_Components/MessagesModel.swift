@@ -6,11 +6,14 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Messages of the chat kept in RAM and shared by every screen, SceneDelegate.swift creates it.
 import Foundation
 import SwiftUI
 
 // Messages meta data
 class Messages: ObservableObject {
+    // Each message is {"id": UUID, "content": String, "isCurrentUser": Bool}, index 0 is the newest
     @Published var list: [[String: Any]] = [[String: Any]]()
+    // -1 means the number was not asked yet
     @Published var messagesLeft: Int = -1
 }
