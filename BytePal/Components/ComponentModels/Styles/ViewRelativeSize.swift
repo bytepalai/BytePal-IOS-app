@@ -6,14 +6,18 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Height of the message list for each group of iPhone, calculated from the height of the screen.
+// Not used by any view yet.
 import Foundation
 import SwiftUI
 
+// Holds the size of the screen in points and the height given to the message list
 struct ViewRelativeSize {
     var height: CGFloat = UIScreen.main.bounds.size.height
     var width: CGFloat = UIScreen.main.bounds.size.width
     var heightMessageHistoryView: CGFloat = CGFloat(0.0)
     var deviceInfo: DeviceInfo = DeviceInfo()
+    // Finds the group of this iPhone then sets the height. An iPhone that is not in the list keeps a height of 0
     init() {
         deviceInfo.setDeviceGroup()
         
@@ -36,27 +40,34 @@ struct ViewRelativeSize {
     }
 }
 
+// One function per group. The fraction of the screen left for the messages was set by group
 extension ViewRelativeSize {
+    // 428 x 926 points
     mutating func setViewConstantsiPhone12ProMaxGroup(){
         self.heightMessageHistoryView =  CGFloat(self.height*0.65)
     }
     
+    // 414 x 896 points. Uses the full height, the other groups keep between 65% and 83%
     mutating func setViewConstantsiPhone11ProMaxDeviceGroup() {
         self.heightMessageHistoryView =  CGFloat(self.height)
     }
     
+    // 390 x 844 points
     mutating func setViewConstantsiPhone12DeviceGroup() {
         self.heightMessageHistoryView =  CGFloat(self.height*0.725)
     }
     
+    // 375 x 812 points
     mutating func setViewConstantsiPhone11ProDeviceGroup() {
         self.heightMessageHistoryView =  CGFloat(self.height*0.725)
     }
     
+    // 414 x 736 points
     mutating func setViewConstantsiPhone6SPlusDeviceGroup() {
         self.heightMessageHistoryView =  CGFloat(self.height*0.825)
     }
     
+    // 375 x 667 points
     mutating func setViewConstantsiPhone6SDeviceGroup() {
         self.heightMessageHistoryView =  CGFloat(self.height*0.825)
     }

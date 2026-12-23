@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Font used by the old screens (login, chat, settings).
 import SwiftUI
 
 let fontStyle: String = "Helvetica Bold"
