@@ -7,7 +7,12 @@ package-lock.json
 Pods/
 BytePal.xcworkspace
 build/
+xcuserdata/
 
 # Mac OS
 **/.DS_Store
 .DS_Store
+
+# Credentials
+BytePal/Components/IAP_Components/Secrets.swift
+*.p12
