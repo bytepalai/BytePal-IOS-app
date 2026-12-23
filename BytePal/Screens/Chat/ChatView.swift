@@ -11,19 +11,20 @@ import SwiftUI
 import Speech
 import Combine
 import CoreData
-import GoogleSignIn
-import FBSDKLoginKit
 
 struct ChatView: View {
     var body: some View {
         GeometryReader{ geometry  in
             VStack{
                 UserBar()
+                    .frame(height: 64)
                 VStack {
                     MessageHistory()
-                        .edgesIgnoringSafeArea(.bottom)
+                        // Only the bottom of the phone. The keyboard still pushes the chat up
+                        .ignoresSafeArea(.container, edges: .bottom)
                 }
-                .frame(width: geometry.size.width, height: 700)
+                // The height follows the phone, with a fixed one the text field went under the keyboard
+                .frame(width: geometry.size.width)
             }
                 
         }

@@ -22,8 +22,13 @@ struct ShareView: View {
     func shareButton(){
         isShareSheetShowing.toggle()
         
-        let url = URL(string:"https://apple.com")
+        let url = URL(string: Webpage_HOSTNAME)
         let av = UIActivityViewController(activityItems: [url!], applicationActivities: nil)
+        
+        // An iPad needs to know where to show the page, without it the app crashes
+        let rootView = UIApplication.shared.windows.first?.rootViewController?.view
+        av.popoverPresentationController?.sourceView = rootView
+        av.popoverPresentationController?.sourceRect = CGRect(x: rootView?.bounds.midX ?? 0, y: rootView?.bounds.midY ?? 0, width: 0, height: 0)
         
         UIApplication.shared.windows.first?.rootViewController?.present(av, animated:true, completion:nil)
         

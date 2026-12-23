@@ -17,7 +17,6 @@ struct AccountSettingsView: View {
     @EnvironmentObject var userInformation: UserInformation
     @EnvironmentObject var messages: Messages
     @EnvironmentObject var googleDelegate: GoogleDelegate
-    @State var isShowingChatView: Bool = false
     var email: String = ""
     @State var name: String = ""
     
@@ -28,9 +27,20 @@ struct AccountSettingsView: View {
             moc.delete(userInformation)
         }
         try? self.moc.save()
+        // The next user of this phone must not see this chat or use this user_id
+        clearMessages(moc: self.moc, messages: self.messages)
+        self.userInformation.id = ""
+        self.userInformation.email = ""
+        self.userInformation.firstName = ""
+        self.userInformation.lastName = ""
+        self.userInformation.fullName = ""
+        self.googleDelegate.userID = ""
+        self.googleDelegate.signedIn = false
+        IAPManager.shared.userID = nil
 
-        // Go to Login View
-        self.isShowingChatView = true
+        // Go to Login View, see ContentView.swift
+        self.userInformation.isShowingHomeView = false
+        self.userInformation.isShowingChatView = false
     }
     
     // Temp
@@ -97,7 +107,6 @@ struct AccountSettingsView: View {
             .background(Color.appLightGray)
             .edgesIgnoringSafeArea(.all)
             
-            NavigationLink(destination: LoginView().environment(\.managedObjectContext, moc).environmentObject(userInformation).environmentObject(messages).environmentObject(googleDelegate), isActive: $isShowingChatView ){EmptyView()}
         }
         
     }

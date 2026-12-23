@@ -16,4 +16,8 @@ class UserInformation: ObservableObject {
     @Published var lastName: String = ""
     @Published var fullName: String = ""
     @Published var messagesLeft: Int = 0
+    // True after the login, false after the logout. ContentView.swift reads it to display the chat or the login page
+    @Published var isShowingChatView: Bool = false
+    // The house of NavigationBar sets it to true, the bubble to false
+    @Published var isShowingHomeView: Bool = false
 }

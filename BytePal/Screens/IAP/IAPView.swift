@@ -21,15 +21,7 @@ struct IAPView : View {
     var body: some View {
 
         ScrollView {
-            if #available(iOS 14.0, *) {
-                LazyVGrid(columns: [GridItem(.flexible() )]) {
-                    ForEach(viewModel.subscriptions) { (subscription)  in
-                        SubscriptionCell(subscription: subscription)
-                            .padding()
-                    }
-                    TermsOfConditionView()
-                }
-            } else {
+            LazyVGrid(columns: [GridItem(.flexible() )]) {
                 ForEach(viewModel.subscriptions) { (subscription)  in
                     SubscriptionCell(subscription: subscription)
                         .padding()
