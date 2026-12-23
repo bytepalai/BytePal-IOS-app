@@ -6,6 +6,8 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Login screen and first page of the app: email login, and the Facebook, Google and signup buttons.
+// Shown by ContentView.swift. The signup and the chat are in the same page, hidden until they are needed.
 import Foundation
 import SwiftUI
 import CoreData
@@ -13,6 +15,7 @@ import GoogleSignIn
 import FBSDKCoreKit
 import FBSDKLoginKit
 
+// Everything the user sees starts here
 struct LoginView: View {
     // Controller both views
     @State var isHiddenLoginView: Bool = false
@@ -38,6 +41,7 @@ struct LoginView: View {
     
     // States
     @State var isCurrentUserLoadServer: Bool = true
+    // Not used in the page
     @State var TextForMultiLine: String =
         """
         """
@@ -132,11 +136,14 @@ struct LoginView: View {
 
     }
     
+    // Decides between the login page and the chat when the app opens.
+    // An email user has to log in again after closing the app, because isLoggedIn is in Core Data but it is never read back from there
     func onAppearLoginView() {
         
         print("------ Login View State: \(self.isHiddenLoginView)")
         
         // Set values on first application launch
+        // First launch: saving a User row that says nobody is logged in
         if UIApplication.isFirstLaunch() {
             let userInformationCoreDataWrite: User = User(context: self.moc)
             userInformationCoreDataWrite.isLoggedIn = false
@@ -146,6 +153,7 @@ struct LoginView: View {
             userInformation.currentView = "Login"
 
             // Load messages from cache
+            // Without a network, showing the messages saved on the phone
             NetworkStatus.checkNetworkStatus(completion: {netStat in
                 let isNotConnected: Bool = !netStat["status"]!
 
@@ -177,6 +185,7 @@ struct LoginView: View {
             if self.socialMediaAuth.getAccountLoginStatus(personalLoginStatus: self.userInformation.isLoggedIn) != "logged out" {
                 // Load user information from cache to RAM
                 for userInfo in self.UserInformationCoreDataRead {
+                    // When the row has no id this error text becomes the user_id sent to the server
                     self.userInformation.id = userInfo.id ?? "Error: ID not unwrapped succesfully onAppearLoginView()"
                     self.userInformation.email = userInfo.email ?? ""
                     self.userInformation.firstName = userInfo.firstName ?? ""
@@ -191,6 +200,7 @@ struct LoginView: View {
         }
     }
     
+    // Login with email and password at /login. Blocks the main thread until the server answers
     func personalLogin (email: String, password: String) {
         // Init login status
         var loginStatus: String = ""
@@ -206,17 +216,20 @@ struct LoginView: View {
         request.httpMethod = "POST"
         request.httpBody = postData
         
+        // Answer when the login is good: {"user_id": "..."}
         struct responseStruct: Decodable {
             var user_id: String
         }
         
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
+            // Without a network signal() is never called and the wait never ends
             guard let data = data else {
                 print(String(describing: error))
                 loginStatus = ""
                 return
             }
             do {
+                // The server sends this plain text when the email or the password is wrong
                 if String(data: data, encoding: .utf8)! == "Wrong Password" {
                     loginStatus = "Wrong email or password"
                     self.loginError = "Wrong email or password"
@@ -240,6 +253,7 @@ struct LoginView: View {
                         DispatchQueue.main.async {
                             try? self.moc.save()
                         }
+                    // Replacing the saved user only when nobody is logged in, the row of another logged in user stays
                     } else if UserInformationCoreDataRead.count > 0 && UserInformationCoreDataRead[0].isLoggedIn == false {
                         // Is logged (After termination)
                         
@@ -263,6 +277,7 @@ struct LoginView: View {
                     DispatchQueue.main.async {
                         self.userInformation.isLoggedIn = true
                         self.userInformation.id = user_id
+                        // self.email is cleared below, before this runs most of the time, so the email saved in RAM is often empty
                         self.userInformation.email = self.email
                     }
 
@@ -306,6 +321,7 @@ struct LoginView: View {
         
     }
     
+    // Adding one message saved in Core Data to the list. Crashes when the row has an id but no content
     func loadMessageHistoryCache(message: Message) {
         
         if message.id != nil {
@@ -316,6 +332,7 @@ struct LoginView: View {
         
     }
     
+    // Replacing the messages on this phone by the ones of /history. The saved ones are deleted before asking the server
     func updateMessageHistoryServer(userID: String) {
         var messageHistoryData: [[String: String]] = [[String: String]]()
         
@@ -338,6 +355,8 @@ struct LoginView: View {
         }
     }
     
+    // Adding one message of /history to the list. /history does not say who wrote it,
+    // so the sender is guessed: the first one is the user, then one message each
     func loadMessageServer(message: [String: String]) {
         // Load messages into RAM
         self.messages.list.insert(["id": UUID(), "content": message["text"] ?? "Error can't unwrap message text", "isCurrentUser": isCurrentUserLoadServer], at: self.messages.list.startIndex)

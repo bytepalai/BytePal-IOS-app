@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Envelope button without the action, for the Xcode preview.
 import SwiftUI
 
 // PersonalLoginButton (height: 7%)

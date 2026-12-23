@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Envelope button of the login page, shows the signup page with email and password. Used by SignupBar.swift.
 import SwiftUI
 
 // PersonalLoginButton (height: 7%)

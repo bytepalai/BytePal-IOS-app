@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Look of the Login button. The action is in LoginView.swift.
 import SwiftUI
 
 // LoginButtonView (height: 9%)

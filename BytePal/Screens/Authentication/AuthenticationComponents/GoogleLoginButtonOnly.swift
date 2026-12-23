@@ -6,6 +6,7 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Google button without the login, for the Xcode preview.
 import SwiftUI
 
 // GoogleLoginButton (height: 7%)
