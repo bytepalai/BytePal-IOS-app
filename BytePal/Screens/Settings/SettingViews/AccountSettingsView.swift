@@ -6,9 +6,11 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Settings screen: email of the user, terms, privacy policy and logout. Opened from the navigation bar.
 import SwiftUI
 import CoreData
 
+// The email comes from userInformation
 struct AccountSettingsView: View {
     let width: CGFloat?
     let height: CGFloat?
@@ -23,11 +25,14 @@ struct AccountSettingsView: View {
     @Environment(\.managedObjectContext) var moc
     @EnvironmentObject var userInformation: UserInformation
     @EnvironmentObject var messages: Messages
+    // The name is misleading, true sends the user to LoginView and not to the chat
     @State var isShowingChatView: Bool = false
+    // email and name are not used, the email displayed comes from userInformation
     var email: String = ""
     @State var name: String = ""
 
     // Temp
+    // Example text, the real name of the user is not displayed
     @State var fullName: String = "ExampleUsername963"
     
     
@@ -41,6 +46,7 @@ struct AccountSettingsView: View {
                 rootViewIsActive: self.$rootViewIsActive
             )
                 
+            // List with the email, the links and the logout button, moved up over the green part
             GeometryReader { proxy in
                 List {
                     TitleWithSubTitleCell(title: "Email", subTitle: self.userInformation.email)
@@ -60,6 +66,7 @@ struct AccountSettingsView: View {
                         .shadow(radius: 2)
                         .padding()
                 }
+                // 20 points less than the screen, so there is a margin of 10 on each side
                 .frame(width: proxy.size.width - 20, height: proxy.size.height + proxy.size.height/10, alignment: .center)
                 .cornerRadius(20, antialiased: true)
                 .shadow(radius: 0.5)
@@ -85,6 +92,7 @@ struct AccountSettingsView: View {
         
     }
     
+    // Logs out, deletes the user and the messages saved on this phone, clears the RAM, then shows the login page
     func logout() {
         // Set all other account logout status
         socialMediaAuth.logout(personalLoginStatus: self.userInformation.isLoggedIn)
@@ -128,6 +136,7 @@ struct AccountSettingsView: View {
 }
 
 //MARK: Extracted Views
+// Line with a title and a value under it
 struct TitleWithSubTitleCell: View {
     var title: String
     var subTitle: String
@@ -142,6 +151,7 @@ struct TitleWithSubTitleCell: View {
     }
 }
 
+// Line that opens a web page inside the app
 struct TextLink: View {
     var name: String
     @State var isShowingDetail: Bool = false
@@ -162,7 +172,9 @@ struct TextLink: View {
     }
 }
 
+// Finds the address of the page
 extension TextLink {
+    // Old version with a WKWebView, not called. getWebURL below is the one in use
     func getWebPage(name: String) -> Page{
         var url: String = ""
         
@@ -177,6 +189,7 @@ extension TextLink {
         return Page(request: URLRequest(url: URL(string: url)!))
     }
     
+    // Address of the page for this title, an unknown title gives "Error"
     func getWebURL(name: String) -> String{
         var url: String = ""
         

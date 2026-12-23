@@ -6,8 +6,10 @@
 //  Copyright © 2020 BytePal-AI. All rights reserved.
 //
 
+// Copy of the share button for the Xcode preview.
 import SwiftUI
 
+// height is the size of the picture in points
 struct ShareViewOnly: View {
     var height: CGFloat
     @State private var isShareSheetShowing = false
@@ -33,6 +35,7 @@ struct ShareViewOnly: View {
             .frame(height: self.height)
     }
     
+    // Shares the Apple site, only for the preview
     func shareButton(){
         isShareSheetShowing.toggle()
         
