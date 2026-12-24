@@ -11,3 +11,8 @@ build/
 # Mac OS
 **/.DS_Store
 .DS_Store
+
+# local secrets (API keys, passwords): never committed
+.env
+.env.*
+!.env.example
